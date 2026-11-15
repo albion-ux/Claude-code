@@ -1,0 +1,18 @@
+{
+  "name": "Zahnarztpraxis Dr. Mara Lindner",
+  "kurzname": "Praxis Lindner",
+  "zahnarzt": "Dr. med. dent. Mara Lindner",
+  "fachgebiet": "Zahnärztin",
+  "strasse": "Musterstraße 12",
+  "plz": "10115",
+  "ort": "Berlin",
+  "telefon": "030 1234567",
+  "email": "praxis@beispiel-zahnarzt.de",
+  "web": "www.beispiel-zahnarzt.de",
+  "bank": "Musterbank Berlin",
+  "iban": "DE00 0000 0000 0000 0000 00",
+  "bic": "MUSTDEBBXXX",
+  "zahlungsziel_tage": 30,
+  "kzv_nr": "00 000 0000",
+  "hinweis": "Beispieldaten – bitte in config/praxis.json anpassen."
+}
