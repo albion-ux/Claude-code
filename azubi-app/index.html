@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Azubi-App der JAV</title>
-<meta name="claude:search" content="Klickbarer Prototyp einer internen Azubi-App mit Beispieldaten: Ausbildungsrahmenplan zum Abhaken, Arbeitszeit-Tagebuch mit Foto-Erfassung und Jugendarbeitsschutz-Warnungen, Urlaubsplan, Krankmeldungs-Checkliste, Ausbildungsnachweis aus Stichpunkten, Lernquiz mit Schwerpunkten und Tipps sowie ein KI-Assistent. Neben dem Handy erklärt eine Spalte, wie jede Funktion rechtlich gedacht ist.">
+<meta name="claude:search" content="Klickbarer Prototyp einer internen Azubi-App für den Einzelhandel mit Beispieldaten: Ausbildungsrahmenplan zum Abhaken, Arbeitszeit-Tagebuch mit Foto-Erfassung und Jugendarbeitsschutz-Warnungen, Urlaubsplan, Krankmeldungs-Checkliste, Ausbildungsnachweis aus Stichpunkten, Lernquiz mit Schwerpunkten und Tipps sowie ein KI-Assistent. Neben dem Handy erklärt eine Spalte, wie jede Funktion rechtlich gedacht ist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -107,7 +107,7 @@ aside .lead{color:var(--mut);margin:0 0 20px;max-width:60ch}
 .law b{display:block;font-size:17px}
 .law p{margin:4px 0 0;max-width:62ch}
 .law small{display:block;color:var(--mut);margin-top:4px;font-size:13px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:28px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:28px}
 .steps div{background:var(--card);border-radius:16px;padding:12px 14px;font-size:14px}
 .steps div b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-size:28px;color:var(--acc2);line-height:1}
 .foot{max-width:1240px;margin:auto;color:var(--mut);font-size:13px}
@@ -117,7 +117,7 @@ aside .lead{color:var(--mut);margin:0 0 20px;max-width:60ch}
 <body>
 <header class="band top"><div class="in">
   <div><h1>Azubi-App der JAV</h1>
-  <p>Klickbarer Prototyp: Rahmenplan, Zeiten, Urlaub, Krankmeldung, Ausbildungsnachweis, Lernquiz und Assistent in einer internen App.</p></div>
+  <p>Klickbarer Prototyp für Azubis im Einzelhandel: Rahmenplan, Zeiten, Urlaub, Krankmeldung, Ausbildungsnachweis, Lernquiz und Assistent in einer internen App.</p></div>
   <span class="demo">Prototyp mit Beispieldaten · bitte keine echten Daten eingeben</span>
 </div></header>
 
@@ -125,7 +125,7 @@ aside .lead{color:var(--mut);margin:0 0 20px;max-width:60ch}
 <section class="phone" aria-label="App-Vorschau"><div class="app" id="app">
   <div class="bar"><div><b id="ttl">Start</b><br><small id="who">Beispiel-Azubi · 2. Ausbildungsjahr</small></div>
     <select id="beruf" aria-label="Ausbildungsberuf" style="width:auto;min-height:40px;font-size:14px;padding:6px 8px">
-      <option value="fiae">Fachinformatik AE</option><option value="ekh">Kaufmann/-frau Einzelhandel</option>
+      <option value="kfm">Einzelhandel (3 J.)</option><option value="vk">Verkäufer/-in (2 J.)</option>
     </select></div>
   <div id="scr"></div>
   <button class="fab" id="fab" aria-label="Assistent öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
@@ -135,7 +135,7 @@ aside .lead{color:var(--mut);margin:0 0 20px;max-width:60ch}
     <div><button class="x" data-close="chat" aria-label="Schließen">×</button><h2>Assistent</h2>
     <p class="mut" style="margin:0">Du sprichst mit einer KI. Antworten können Fehler enthalten und sind keine Rechtsberatung – im Zweifel die JAV fragen. Gib keine Namen oder Gesundheitsdaten ein.</p></div>
     <div id="msgs" aria-live="polite"></div>
-    <div class="row" style="flex-wrap:nowrap"><input type="text" id="q" placeholder="z. B. Muss ich Überstunden machen?" aria-label="Frage"><button class="btn" id="send">Senden</button></div>
+    <div class="row" style="flex-wrap:nowrap"><input type="text" id="q" placeholder="z. B. Muss ich jeden Samstag arbeiten?" aria-label="Frage"><button class="btn" id="send">Senden</button></div>
     <div class="row" id="sugg" style="margin-top:8px"></div>
   </div></div>
 
@@ -167,7 +167,7 @@ aside .lead{color:var(--mut);margin:0 0 20px;max-width:60ch}
   </div>
 </aside>
 </main></div>
-<p class="band foot" style="padding-top:0">Rahmenplan-Punkte sind vereinfacht nach den Ausbildungsverordnungen; Quizfragen sind eigene Fragen, keine IHK-Originalaufgaben. Keine Rechtsberatung – die finale Prüfung machen Datenschutzbeauftragter und Betriebsrat.</p>
+<p class="band foot" style="padding-top:0">Rahmenplan-Punkte sind vereinfacht nach den Verordnungen für Kaufleute im Einzelhandel und Verkäufer/-innen (2017); Quizfragen sind eigene Fragen, keine IHK-Originalaufgaben. Keine Rechtsberatung – die finale Prüfung machen Datenschutzbeauftragter und Betriebsrat.</p>
 
 <script>
 {
@@ -188,73 +188,64 @@ const ic={
 const TABS=[['start','Start'],['plan','Plan'],['zeit','Zeiten'],['nach','Nachweis'],['lern','Lernen']];
 
 /* ---------- data ---------- */
-const PLAN={
- fiae:[
-  ['Planen und Durchführen von Arbeitsaufgaben',['Aufträge im Team abstimmen','Zeit- und Ressourcenplanung erstellen','Ergebnisse präsentieren']],
-  ['Kunden informieren und beraten',['Kundenanforderungen aufnehmen','Lösungen erklären und dokumentieren']],
-  ['IT-Systeme und Lösungen beurteilen',['Hardware und Software vergleichen','Kosten und Wirtschaftlichkeit bewerten']],
-  ['IT-Lösungen entwickeln und betreuen',['Programmiersprache und Werkzeuge einsetzen','Datenbankabfragen erstellen','Schnittstellen nutzen']],
-  ['Qualitätssicherung',['Tests planen und durchführen','Fehler analysieren und dokumentieren']],
-  ['IT-Sicherheit und Datenschutz',['Schutzbedarf ermitteln','Datenschutzregeln anwenden']],
-  ['Softwareanwendungen konzipieren und umsetzen',['Anforderungen modellieren (z. B. UML)','Benutzeroberflächen gestalten','Code versionieren und reviewen']],
-  ['Qualität von Softwareanwendungen sichern',['Unit- und Integrationstests schreiben','Code-Qualität messen und verbessern']]],
- ekh:[
-  ['Der Ausbildungsbetrieb',['Aufbau und Organisation kennen','Rechte und Pflichten aus dem Ausbildungsvertrag']],
-  ['Warensortiment',['Sortiment und Warengruppen beschreiben','Qualitätsmerkmale erklären']],
-  ['Grundlagen von Beratung und Verkauf',['Kundenbedürfnisse erkennen','Kunden freundlich ansprechen']],
-  ['Servicebereich Kasse',['Kasse eröffnen und abrechnen','Zahlungsarten abwickeln']],
-  ['Marketinggrundlagen',['Waren verkaufsfördernd platzieren','Aktionen mitgestalten']],
-  ['Warenwirtschaft',['Waren annehmen und prüfen','Bestände pflegen, Inventur']],
+const BASE=[
+  ['Der Ausbildungsbetrieb',['Aufbau und Organisation des Betriebs kennen','Rechte und Pflichten aus dem Ausbildungsvertrag','Arbeitsschutz und Hygiene im Markt']],
+  ['Warensortiment',['Sortiment und Warengruppen beschreiben','Qualitätsmerkmale und Kennzeichnungen erklären','MHD und Verbrauchsdatum kontrollieren']],
+  ['Grundlagen von Beratung und Verkauf',['Kundenbedürfnisse erkennen','Kunden freundlich ansprechen','Auskünfte zu Waren und Services geben']],
+  ['Servicebereich Kasse',['Kasse eröffnen und abrechnen','Zahlungsarten abwickeln','Jugendschutz beim Verkauf beachten']],
+  ['Marketinggrundlagen',['Waren verkaufsfördernd platzieren','Aktionsflächen aufbauen','Preisauszeichnung prüfen']],
+  ['Warenwirtschaft',['Waren annehmen und prüfen','Waren lagern und verräumen (FIFO)','Bestände pflegen, Inventur']],
   ['Grundlagen des Rechnungswesens',['Kennzahlen lesen','Preise kalkulieren']],
   ['Verkaufsgespräche kundenorientiert führen',['Einwände behandeln','Zusatzangebote machen']],
-  ['Besondere Verkaufssituationen',['Reklamationen bearbeiten','Konfliktsituationen lösen']]]};
-const Q={
- fiae:[
-  ['Programmierung','Was beschreibt eine Schleife am besten?',['Eine Wiederholung von Anweisungen','Eine Verzweigung nach Bedingung','Eine Variable mit festem Wert'],0,'Schleifen (for, while) wiederholen Code, bis eine Bedingung nicht mehr gilt.'],
-  ['Programmierung','Was ist der Vorteil von Unit-Tests?',['Sie ersetzen die Dokumentation','Sie prüfen kleine Einheiten automatisch','Sie machen Code schneller'],1,'Unit-Tests prüfen einzelne Funktionen und zeigen Fehler früh.'],
-  ['Datenbanken','Welche SQL-Anweisung liest Daten aus?',['INSERT','UPDATE','SELECT'],2,'SELECT liest, INSERT fügt ein, UPDATE ändert.'],
-  ['Datenbanken','Wozu dient ein Primärschlüssel?',['Er verschlüsselt die Tabelle','Er identifiziert jeden Datensatz eindeutig','Er sortiert die Tabelle'],1,'Ein Primärschlüssel ist eindeutig und darf nicht leer sein.'],
-  ['Datenbanken','Was verbindet ein JOIN?',['Zeilen aus mehreren Tabellen','Zwei Datenbankserver','Spalten zu einem Index'],0,'JOIN verknüpft Tabellen über gemeinsame Schlüssel.'],
-  ['Netzwerk','Wie viele Hosts passen in ein /24-Netz (IPv4)?',['256','254','255'],1,'256 Adressen minus Netz- und Broadcast-Adresse = 254 Hosts.'],
-  ['Netzwerk','Welches Protokoll löst Namen in IP-Adressen auf?',['DHCP','DNS','FTP'],1,'DNS übersetzt Namen, DHCP vergibt Adressen.'],
-  ['IT-Sicherheit','Was gehört NICHT zu den Schutzzielen?',['Vertraulichkeit','Verfügbarkeit','Geschwindigkeit'],2,'Die klassischen Schutzziele: Vertraulichkeit, Integrität, Verfügbarkeit.'],
-  ['IT-Sicherheit','Was ist Phishing?',['Ein Backup-Verfahren','Täuschung, um an Zugangsdaten zu kommen','Ein Verschlüsselungsstandard'],1,'Bei Phishing werden Opfer z. B. per Mail auf gefälschte Seiten gelockt.'],
-  ['WiSo','Wie lange dauert die Probezeit in der Ausbildung?',['1 bis 4 Monate','6 Monate','Bis zur Zwischenprüfung'],0,'§ 20 BBiG: mindestens einen, höchstens vier Monate.'],
-  ['WiSo','Wer zahlt die Beiträge zur Unfallversicherung?',['Arbeitnehmer allein','Arbeitgeber allein','Beide je zur Hälfte'],1,'Die gesetzliche Unfallversicherung (Berufsgenossenschaft) zahlt der Arbeitgeber allein.']],
- ekh:[
-  ['Verkauf','Was ist eine offene Frage?',['Haben Sie einen Wunsch?','Wofür möchten Sie das Gerät nutzen?','Darf es das sein?'],1,'Offene W-Fragen bringen Kunden zum Erzählen.'],
+  ['Besondere Verkaufssituationen',['Reklamationen bearbeiten','Konfliktsituationen lösen']]];
+const PLAN={
+ vk:BASE,
+ kfm:BASE.concat([
+  ['Kaufmännische Steuerung und Kontrolle',['Umsatz- und Kostenkennzahlen auswerten','Inventurdifferenzen analysieren']],
+  ['Wahlqualifikationen (Beispiel)',['Beschaffungsorientierte Warenwirtschaft','Personaleinsatz planen']]])};
+const QE=[
+  ['Verkauf','Was ist eine offene Frage?',['Haben Sie einen Wunsch?','Wofür möchten Sie das Produkt nutzen?','Darf es das sein?'],1,'Offene W-Fragen bringen Kunden zum Erzählen.'],
   ['Verkauf','Wie reagierst du am besten auf einen Preiseinwand?',['Sofort Rabatt geben','Den Nutzen des Produkts erklären','Das Gespräch beenden'],1,'Nutzenargumentation statt Preisnachlass.'],
+  ['Verkauf','Was ist ein Zusatzangebot?',['Ein günstigeres Ersatzprodukt','Eine Ware, die das gekaufte Produkt sinnvoll ergänzt','Ein Gutschein'],1,'Beispiel: zum Grillfleisch passende Gewürze oder Kohle.'],
   ['Kasse','Was tust du bei einem verdächtigen Geldschein?',['Annehmen und später melden','Prüfen (fühlen, sehen, kippen) und Vorgesetzte informieren','Zerreißen'],1,'Prüfmerkmale nutzen und nach Betriebsanweisung handeln.'],
-  ['Kasse','Was zeigt ein Kassenbericht?',['Den Soll- und Ist-Bestand der Kasse','Die Arbeitszeit','Den Lagerbestand'],0,'Abweichungen zwischen Soll und Ist werden dort sichtbar.'],
+  ['Kasse','Was zeigt der Kassenabschluss?',['Soll- und Ist-Bestand der Kasse','Die Arbeitszeit','Den Lagerbestand'],0,'Abweichungen zwischen Soll und Ist werden dort sichtbar.'],
+  ['Kasse','Ab welchem Alter darf Bier verkauft werden?',['14 Jahre','16 Jahre','18 Jahre'],1,'Bier, Wein und Sekt ab 16, Spirituosen und Tabak ab 18 (Jugendschutzgesetz).'],
+  ['Kasse','Ab welchem Alter dürfen Zigaretten verkauft werden?',['16 Jahre','18 Jahre','21 Jahre'],1,'Tabakwaren und E-Zigaretten nur an Personen ab 18 (§ 10 JuSchG).'],
   ['Warenwirtschaft','Was prüfst du bei der Warenannahme zuerst?',['Den Preis im Regal','Menge und äußere Beschaffenheit','Die Werbung'],1,'Sofort prüfen: Anzahl, Verpackung, Schäden – Mängel auf dem Lieferschein vermerken.'],
-  ['Warenwirtschaft','Was bedeutet FIFO?',['First in, first out','Fast in, fast out','Fehlbestand im Filialorganisation'],0,'Ältere Ware zuerst verkaufen, besonders bei Frischware.'],
+  ['Warenwirtschaft','Was bedeutet FIFO?',['First in, first out','Fast in, fast out','Fehlbestand in Filialen ordnen'],0,'Ältere Ware zuerst verkaufen, besonders bei Frischware.'],
+  ['Warenwirtschaft','Darf Ware mit abgelaufenem Verbrauchsdatum verkauft werden?',['Ja, reduziert','Nein','Ja, wenn sie gut riecht'],1,'Nach dem Verbrauchsdatum (z. B. Hackfleisch) ist Verkauf verboten. Ware nach MHD darf verkauft werden, wenn sie einwandfrei ist.'],
+  ['Warenwirtschaft','Wie oft muss mindestens eine Inventur stattfinden?',['Jedes Quartal','Einmal im Geschäftsjahr','Alle zwei Jahre'],1,'Mindestens einmal jährlich (§ 240 HGB).'],
   ['Rechnungswesen','Wie berechnet sich der Rohgewinn?',['Umsatz minus Wareneinsatz','Umsatz minus Personalkosten','Gewinn minus Steuern'],0,'Rohgewinn = Nettoumsatz – Wareneinsatz.'],
-  ['Rechnungswesen','Was ist die Umschlagshäufigkeit?',['Wie oft der Lagerbestand im Jahr verkauft wird','Wie oft Kunden wiederkommen','Wie oft die Kasse geöffnet wird'],0,'Wareneinsatz ÷ durchschnittlicher Lagerbestand.'],
+  ['Rechnungswesen','Ein Artikel kostet im Einkauf 2 € netto und im Verkauf 3 € netto. Wie hoch ist die Handelsspanne?',['33,3 %','50 %','1 €'],0,'Handelsspanne = (VK – EK) ÷ VK × 100 = 1 ÷ 3 × 100 ≈ 33,3 %. Der Kalkulationszuschlag wäre 50 %.'],
+  ['Rechnungswesen','Welcher Mehrwertsteuersatz gilt für die meisten Lebensmittel?',['7 %','16 %','19 %'],0,'Ermäßigter Satz 7 %; Getränke wie Saft oder Limo und Non-Food meist 19 %.'],
   ['Marketing','Wo liegt die Sichtzone im Regal?',['Bodenzone','Augenhöhe','Über Kopf'],1,'Die Sichtzone in Augenhöhe verkauft am besten.'],
+  ['Marketing','Was ist ein Grundpreis?',['Der Einkaufspreis','Der Preis pro Kilo, Liter o. ä.','Der Preis ohne Rabatt'],1,'Er macht Packungsgrößen vergleichbar (Preisangabenverordnung).'],
+  ['Recht','Muss ein Laden Ware umtauschen, die dem Kunden nur nicht gefällt?',['Ja, innerhalb von 14 Tagen','Nein, das ist freiwillig','Ja, mit Kassenbon'],1,'Umtausch bei Nichtgefallen ist Kulanz. Ein Widerrufsrecht gibt es beim Online-Kauf, nicht im Laden.'],
+  ['Recht','Wie lange gilt die gesetzliche Gewährleistung bei neuer Ware?',['6 Monate','1 Jahr','2 Jahre'],2,'Zwei Jahre (§ 438 BGB). Im ersten Jahr wird vermutet, dass der Mangel schon beim Kauf da war.'],
+  ['Recht','Ist ein Preisschild am Regal ein verbindliches Angebot?',['Ja','Nein, eine Aufforderung zur Abgabe eines Angebots','Nur bei Aktionsware'],1,'Das Angebot macht der Kunde an der Kasse; der Kaufvertrag entsteht mit der Annahme.'],
   ['WiSo','Wie lange dauert die Probezeit in der Ausbildung?',['1 bis 4 Monate','6 Monate','Bis zur Zwischenprüfung'],0,'§ 20 BBiG: mindestens einen, höchstens vier Monate.'],
-  ['WiSo','Wer zahlt die Beiträge zur Unfallversicherung?',['Arbeitnehmer allein','Arbeitgeber allein','Beide je zur Hälfte'],1,'Die gesetzliche Unfallversicherung (Berufsgenossenschaft) zahlt der Arbeitgeber allein.']]};
+  ['WiSo','Wer zahlt die Beiträge zur Unfallversicherung?',['Arbeitnehmer allein','Arbeitgeber allein','Beide je zur Hälfte'],1,'Die gesetzliche Unfallversicherung (Berufsgenossenschaft) zahlt der Arbeitgeber allein.'],
+  ['WiSo','Wie viele Samstage im Monat sollen Azubis unter 18 frei haben?',['Mindestens einen','Mindestens zwei','Alle'],1,'§ 16 Abs. 3 JArbSchG: mindestens zwei Samstage im Monat sollen frei bleiben, und für einen Samstag gibt es einen freien Tag in derselben Woche.']];
+const Q={vk:QE,kfm:QE};
 const TIPS={
- Programmierung:'Schreibe Pseudocode zuerst und erkläre ihn laut. Alte Aufgaben ähnlicher Art mit Stift auf Papier lösen – in der Prüfung gibt es keine IDE.',
- Datenbanken:'Zeichne zu jeder Aufgabe erst das ER-Modell. Übe SELECT mit JOIN, GROUP BY und HAVING an einer kleinen Beispieldatenbank.',
- Netzwerk:'Subnetting täglich 10 Minuten üben, bis du /24 bis /30 im Kopf rechnest. Merke dir die Schichten des OSI-Modells mit einem Merksatz.',
- 'IT-Sicherheit':'Lerne die Schutzziele und je ein Beispiel für eine Maßnahme. Verknüpfe Begriffe mit Fällen aus deinem Betrieb.',
  WiSo:'WiSo-Fragen kommen oft aus BBiG, JArbSchG, Sozialversicherung und Tarifrecht. Lerne mit Karteikarten: Gesetz, Paragraf, Kernaussage.',
- Verkauf:'Spiele Verkaufsgespräche mit anderen Azubis durch: Begrüßung, Bedarf ermitteln, Nutzen erklären, Abschluss.',
- Kasse:'Wiederhole Abläufe zum Kassenabschluss und zu Zahlungsarten an echten Belegen aus dem Markt (ohne Kundendaten).',
+ Verkauf:'Spiele Verkaufsgespräche mit anderen Azubis durch: Begrüßung, Bedarf ermitteln, Nutzen erklären, Zusatzangebot, Abschluss.',
+ Kasse:'Wiederhole Kassenabschluss, Zahlungsarten und Jugendschutz-Altersgrenzen. Altersgrenzen gehören auf eine eigene Karteikarte.',
  Warenwirtschaft:'Folge einer Ware vom Wareneingang bis zum Verkauf und schreib jeden Schritt auf – das ist typischer Prüfungsstoff.',
- Rechnungswesen:'Formeln auf einen Spickzettel schreiben und jede Formel an 3 Beispielen rechnen. Einheiten immer mitschreiben.',
- Marketing:'Geh durch den Markt und ordne Platzierungen den Regalzonen und Verkaufsförderungs-Maßnahmen zu.'};
+ Rechnungswesen:'Schreib Handelsspanne, Kalkulationszuschlag und Rohgewinn auf eine Karte und rechne jede Formel an drei Artikeln aus deinem Markt.',
+ Marketing:'Geh durch den Markt und ordne Platzierungen den Regalzonen und Verkaufsförderungs-Maßnahmen zu.',
+ Recht:'Unterscheide sauber: Gewährleistung (Gesetz), Garantie (freiwillig vom Hersteller), Umtausch (Kulanz). Übe mit Fällen von der Kasse.'};
 
 /* ---------- state ---------- */
-const KEY='jav-azubi-proto-v1';
+const KEY='jav-azubi-proto-ekh-v2';
 const seed=()=>{const t=i=>ymd(addD(lastMon,i));return{
- beruf:'fiae',u18:true,soll:39,anspruch:30,
- plan:{'fiae-0-0':1,'fiae-0-1':1,'fiae-1-0':1,'fiae-3-0':1,'fiae-3-1':1,'fiae-4-0':1,'fiae-5-1':1,'fiae-6-2':1,'ekh-0-0':1,'ekh-0-1':1,'ekh-1-0':1,'ekh-3-0':1,'ekh-3-1':1,'ekh-5-0':1},
- times:[{d:t(0),a:'08:00',e:'16:30',p:30},{d:t(1),s:1},{d:t(2),a:'08:00',e:'17:15',p:30},{d:t(3),a:'09:00',e:'17:30',p:45},{d:t(4),a:'07:00',e:'13:00',p:0}],
+ beruf:'kfm',u18:true,soll:37.5,anspruch:30,
+ plan:{'kfm-0-0':1,'kfm-0-1':1,'kfm-0-2':1,'kfm-1-0':1,'kfm-1-2':1,'kfm-2-1':1,'kfm-3-0':1,'kfm-3-1':1,'kfm-3-2':1,'kfm-5-0':1,'kfm-5-1':1,'kfm-4-2':1,'vk-0-0':1,'vk-0-1':1,'vk-3-0':1,'vk-5-1':1},
+ times:[{d:t(0),a:'07:00',e:'15:30',p:30},{d:t(1),s:1},{d:t(2),a:'12:00',e:'20:30',p:45},{d:t(3),a:'08:00',e:'17:15',p:30},{d:t(5),a:'06:30',e:'12:30',p:0}],
  urlaub:[{v:ymd(addD(mon,14)),b:ymd(addD(mon,18)),st:'genehmigt'},{v:ymd(addD(mon,70)),b:ymd(addD(mon,74)),st:'beantragt'}],
- nach:[{w:ymd(addD(lastMon,-7)),n:'Mo: SQL-Abfragen für Report geschrieben\nDi: Berufsschule\nMi: Code-Review mit Ausbilder\nDo: Unit-Tests ergänzt\nFr: Teammeeting, Doku',t:'Am Montag habe ich SQL-Abfragen für einen Report geschrieben. Am Dienstag war Berufsschule. Am Mittwoch habe ich gemeinsam mit meinem Ausbilder ein Code-Review durchgeführt. Am Donnerstag habe ich Unit-Tests ergänzt. Am Freitag habe ich am Teammeeting teilgenommen und die Dokumentation aktualisiert.',tags:[3,7],st:'abgezeichnet'},
-      {w:ymd(lastMon),n:'Mo: Bugfix Login-Formular\nDi: Berufsschule (Netzwerke, Subnetting)\nMi: Testfälle für Bestellprozess\nDo: Datenschutz-Schulung\nFr: Präsentation Sprint-Ergebnis',t:'',tags:[4,5],st:'Entwurf'}],
- quiz:{Programmierung:[4,5],Datenbanken:[3,6],Netzwerk:[1,4],'IT-Sicherheit':[4,4],WiSo:[2,4],Verkauf:[3,4],Kasse:[4,4],Warenwirtschaft:[2,5],Rechnungswesen:[1,4],Marketing:[2,2]},
+ nach:[{w:ymd(addD(lastMon,-7)),n:'Mo: Molkereiprodukte verräumt, MHD kontrolliert\nDi: Berufsschule\nMi: Kasse mit Kassenabschluss\nDo: Warenannahme mit Ausbilderin\nFr: Aktionsfläche Weihnachtsgebäck aufgebaut',t:'Am Montag habe ich Molkereiprodukte verräumt und das MHD kontrolliert. Am Dienstag war Berufsschule. Am Mittwoch habe ich an der Kasse gearbeitet und den Kassenabschluss gemacht. Am Donnerstag habe ich zusammen mit meiner Ausbilderin die Warenannahme durchgeführt. Am Freitag habe ich die Aktionsfläche für Weihnachtsgebäck aufgebaut.',tags:[1,3,4,5],st:'abgezeichnet'},
+      {w:ymd(lastMon),n:'Mo: Obst und Gemüse, Frischekontrolle\nDi: Berufsschule (Kaufvertrag, Gewährleistung)\nMi: Spätschicht Kasse\nDo: Kundin bei Reklamation beraten\nSa: Getränkeabteilung, Leergut',t:'',tags:[1,3,8],st:'Entwurf'}],
+ quiz:{Verkauf:[5,7],Kasse:[6,6],Warenwirtschaft:[3,6],Rechnungswesen:[1,4],Marketing:[2,3],Recht:[2,5],WiSo:[3,4]},
  tab:'start'}};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()}
@@ -269,7 +260,8 @@ function warnDay(x){
  if(S.u18){
   if(m>510)w.push('Über 8,5 h Arbeitszeit (§ 8 JArbSchG)');else if(m>480)w.push('Über 8 h – nur erlaubt, wenn an anderen Tagen der Woche weniger gearbeitet wird (§ 8 Abs. 2a JArbSchG)');
   if(m>360&&x.p<60)w.push('Ab 6 h Arbeit: 60 min Pause (§ 11 JArbSchG)');else if(m>270&&x.p<30)w.push('Ab 4,5 h Arbeit: 30 min Pause (§ 11 JArbSchG)');
-  if(mins(x.a)<360||mins(x.e)>1200)w.push('Arbeit nur zwischen 6 und 20 Uhr (§ 14 JArbSchG, Ausnahmen möglich)');
+  if(mins(x.a)<360||mins(x.e)>1200)w.push('Arbeit nur zwischen 6 und 20 Uhr (§ 14 JArbSchG)');
+  if(parse(x.d).getDay()===0)w.push('Sonntagsarbeit ist für Jugendliche im Verkauf nicht erlaubt (§ 17 JArbSchG)');
  }else{
   if(m>600)w.push('Über 10 h (§ 3 ArbZG)');
   if(m>540&&x.p<45)w.push('Ab 9 h: 45 min Pause (§ 4 ArbZG)');else if(m>360&&x.p<30)w.push('Ab 6 h: 30 min Pause (§ 4 ArbZG)');
@@ -304,7 +296,8 @@ V.start=()=>{
  <button class="btn sec" id="krankBtn" style="width:100%;margin-top:4px">Ich bin krank – was muss ich tun?</button>
  <h3>Termine</h3>
  <div class="card"><div class="row sp"><b>JAV-Sprechstunde</b><span class="mut">${fmt(ymd(addD(mon,9)))} 13 Uhr</span></div><div class="mut">Pausenraum Verwaltung oder per Videocall</div></div>
- <div class="card"><div class="row sp"><b>Berufsschulblock</b><span class="mut">ab ${fmt(ymd(addD(mon,28)))}</span></div><div class="mut">2 Wochen Blockunterricht</div></div>
+ <div class="card"><div class="row sp"><b>Inventur-Einweisung</b><span class="mut">${fmt(ymd(addD(mon,16)))} 7 Uhr</span></div><div class="mut">Für alle Azubis im Markt</div></div>
+ <div class="card"><div class="row sp"><b>Prüfungstraining Teil 1</b><span class="mut">${fmt(ymd(addD(mon,23)))} 14 Uhr</span></div><div class="mut">Mit der Ausbildungsleitung, Schwerpunkt Kasse und Warenwirtschaft</div></div>
  <p class="mut">Termine sind Beispiele.</p>`};
 V.plan=()=>{
  const b=S.beruf,[a,n]=planTotal(b);
@@ -325,7 +318,15 @@ V.zeit=()=>{
  <label class="chk" style="border:0"><input type="checkbox" id="ms"><span>Berufsschultag (wird mit 8 h angerechnet)</span></label><button class="btn" style="width:100%">Speichern</button></form>
  <p class="mut">Nur auf deinem Gerät gespeichert. Ersetzt nicht die offizielle Zeiterfassung.</p>`+
  wks.map(w=>{const it=S.times.filter(x=>weekOf(x.d)===w).sort((a,b)=>a.d<b.d?-1:1),sum=it.reduce((s,x)=>s+dur(x),0),ov=sum-S.soll*60;
- const wkw=S.u18&&sum>2400?'<div class="warnbox">Über 40 h in dieser Woche (§ 8 JArbSchG)</div>':(!S.u18&&ov>0?`<div class="warnbox">${hh(ov)} über deinem Wochensoll – Überstunden müssen vergütet oder mit Freizeit ausgeglichen werden (§ 17 Abs. 7 BBiG).</div>`:'');
+ const wn=[];
+ if(S.u18){if(sum>2400)wn.push('Über 40 h in dieser Woche (§ 8 JArbSchG).');
+  if(it.length>5)wn.push('Mehr als 5 Arbeitstage – Jugendliche haben eine Fünf-Tage-Woche (§ 15 JArbSchG).');
+  const sa=it.find(x=>parse(x.d).getDay()===6&&!x.s);
+  if(sa){const m=sa.d.slice(0,7),n=S.times.filter(x=>x.d.slice(0,7)===m&&parse(x.d).getDay()===6&&!x.s).length;
+   wn.push('Samstagsarbeit: Dafür steht dir ein freier Tag in derselben Woche zu'+(it.length>=5?' – in dieser Woche fehlt er':'')+' (§ 16 Abs. 3 JArbSchG).');
+   if(n>2)wn.push(n+' Samstage in diesem Monat – mindestens zwei sollen frei bleiben (§ 16 Abs. 3 JArbSchG).')}}
+ if(ov>0)wn.push(hh(ov)+' über deinem Wochensoll – Überstunden müssen vergütet oder mit Freizeit ausgeglichen werden (§ 17 Abs. 7 BBiG).');
+ const wkw=wn.map(x=>'<div class="warnbox">'+esc(x)+'</div>').join('');
  return `<h3>Woche ab ${fmt(w)}</h3><div class="card"><table><thead><tr><th>Tag</th><th>Zeit</th><th>Pause</th><th>Std.</th><th></th></tr></thead><tbody>`+
  it.map(x=>{const ws=warnDay(x),i=S.times.indexOf(x);return `<tr><td>${fmt(x.d)}</td><td>${x.s?'Berufsschule':esc(x.a)+'–'+esc(x.e)}</td><td>${x.s?'':esc(x.p)+'′'}</td><td>${hh(dur(x))}</td><td><button class="chip" data-del="${i}" aria-label="Eintrag löschen" style="min-height:32px;padding:2px 10px">×</button></td></tr>`+
  (ws.length?`<tr><td colspan="5" class="w" style="border-top:0;padding-top:0">${ws.map(esc).join('<br>')}</td></tr>`:'')}).join('')+
@@ -378,7 +379,8 @@ const LAW={
  zeit:['Zeiten bleiben auf dem Handy','Das Arbeitszeit-Tagebuch ist ein persönliches Notizbuch. Der Arbeitgeber sieht es nicht, der Azubi entscheidet selbst, ob er es weitergibt.',[
   ['Foto ohne fremde Daten','Texterkennung läuft auf dem Gerät. Nur die eigene Zeile wird übernommen, das Foto danach gelöscht – Kollegen auf dem Dienstplan bleiben außen vor.','Vorher klären: Ist das Fotografieren von Dienstplänen intern erlaubt?',1],
   ['Kein Ersatz','Die offizielle Zeiterfassung bleibt Pflicht des Arbeitgebers. Das Tagebuch dient der eigenen Kontrolle.',''],
-  ['Warnungen nach Gesetz','Unter 18: max. 8 h/Tag und 40 h/Woche, Pausen ab 4,5 h und 6 h, Arbeit zwischen 6 und 20 Uhr. Volljährige: Arbeitszeitgesetz.','§§ 8, 11, 14 JArbSchG; §§ 3, 4 ArbZG; Überstunden: § 17 Abs. 7 BBiG.'],
+  ['Warnungen nach Gesetz','Unter 18: max. 8 h/Tag und 40 h/Woche, Pausen ab 4,5 h und 6 h, Arbeit zwischen 6 und 20 Uhr – auch bei Spätschicht. Volljährige: Arbeitszeitgesetz.','§§ 8, 11, 14 JArbSchG; §§ 3, 4 ArbZG; Überstunden: § 17 Abs. 7 BBiG.'],
+  ['Samstag und Sonntag im Handel','Samstagsarbeit ist im Verkauf erlaubt, aber mindestens zwei Samstage im Monat sollen frei sein, und es gibt einen Ausgleichstag in derselben Woche. Sonntags dürfen Jugendliche im Verkauf nicht arbeiten.','§§ 15, 16, 17 JArbSchG.'],
   ['Urlaub','Die App zeigt Wünsche und Stand. Genehmigt wird weiter im HR-System.','Mindesturlaub unter 18: § 19 JArbSchG.']]],
  nach:['Die KI formuliert, der Azubi bestimmt den Inhalt','Aus den eigenen Stichpunkten wird ein sauberer Text. Die KI darf nichts hinzuerfinden; der Azubi bestätigt, der Ausbilder zeichnet ab.',[
   ['Echte Tätigkeiten','Der Nachweis muss wiedergeben, was wirklich gemacht wurde. Er ist Voraussetzung für die Prüfungszulassung.','§ 13 Satz 2 Nr. 7, § 43 Abs. 1 Nr. 2 BBiG.',1],
@@ -428,13 +430,15 @@ const FAQ=[
  [/krank/i,'Melde dich vor Schichtbeginn bei deinem Betrieb krank. Eine ärztliche Bescheinigung brauchst du gesetzlich ab dem 4. Tag, wenn dein Vertrag nichts anderes sagt. Die Diagnose musst du nicht nennen.'],
  [/berufsschule|schule/i,'Für die Berufsschule musst du freigestellt werden (§ 15 BBiG). Ein Schultag mit mehr als fünf Unterrichtsstunden zählt einmal pro Woche als voller Arbeitstag.'],
  [/prüfung|ihk/i,'Am Arbeitstag vor der schriftlichen Abschlussprüfung bist du freizustellen (§ 15 BBiG). Für die Prüfungsvorbereitung findest du unter „Lernen“ Fragen und Tipps zu deinen Schwerpunkten.'],
+ [/samstag|sonntag|wochenende/i,'Im Verkauf dürfen Jugendliche samstags arbeiten. Mindestens zwei Samstage im Monat sollen aber frei bleiben, und für jeden Arbeitssamstag gibt es einen freien Tag in derselben Woche (§ 16 JArbSchG). Sonntags dürfen Jugendliche im Verkauf nicht arbeiten (§ 17 JArbSchG). Für Volljährige gelten Tarif- und Arbeitsvertrag.'],
+ [/spät|abend|20 uhr|schicht/i,'Unter 18 darfst du grundsätzlich nur zwischen 6 und 20 Uhr arbeiten (§ 14 JArbSchG). Nach Feierabend müssen mindestens 12 Stunden Freizeit folgen (§ 13 JArbSchG). Volljährige brauchen 11 Stunden Ruhezeit (§ 5 ArbZG).'],
  [/jav|wahl|vertretung/i,'Die JAV vertritt die Interessen der Azubis und jungen Beschäftigten unter 25 gegenüber dem Betrieb – gemeinsam mit dem Betriebsrat. Komm in die Sprechstunde oder schreib uns.']];
-const SUGG=['Muss ich Überstunden machen?','Wie viel Urlaub habe ich?','Darf ich das Berichtsheft in der Arbeitszeit schreiben?'];
+const SUGG=['Muss ich jeden Samstag arbeiten?','Wie lange darf meine Spätschicht gehen?','Darf ich das Berichtsheft in der Arbeitszeit schreiben?'];
 const hist=[];
 function msg(r,t){const d=document.createElement('div');d.className='m '+r;d.textContent=t;$('#msgs').append(d);$('#msgs').scrollTop=1e6;return d}
 async function ask(txt){
  txt=txt.trim();if(!txt)return;$('#q').value='';msg('u',txt);hist.push({role:'user',content:txt});
- const sys=`Du bist der Assistent einer internen Azubi-App, die von der Jugend- und Auszubildendenvertretung (JAV) initiiert wurde. Beantworte Fragen von Auszubildenden in Deutschland kurz (max. 5 Sätze), freundlich und in einfachem Deutsch. Stütze dich auf BBiG, JArbSchG, ArbZG, EFZG und BetrVG und nenne Paragrafen nur, wenn du sicher bist. Sage klar, wenn etwas vom Tarif- oder Ausbildungsvertrag abhängt. Du gibst keine Rechtsberatung: Bei Konflikten verweise an die JAV oder den Betriebsrat. Frage nie nach Namen oder Gesundheitsdaten.`;
+ const sys=`Du bist der Assistent einer internen Azubi-App, die von der Jugend- und Auszubildendenvertretung (JAV) initiiert wurde. Beantworte Fragen von Auszubildenden im Einzelhandel (Kaufleute im Einzelhandel, Verkäufer/-innen) in Deutschland kurz (max. 5 Sätze), freundlich und in einfachem Deutsch. Stütze dich auf BBiG, JArbSchG, ArbZG, EFZG und BetrVG und nenne Paragrafen nur, wenn du sicher bist. Sage klar, wenn etwas vom Tarif- oder Ausbildungsvertrag abhängt. Du gibst keine Rechtsberatung: Bei Konflikten verweise an die JAV oder den Betriebsrat. Frage nie nach Namen oder Gesundheitsdaten.`;
  const d=msg('a','…');
  if(sample){try{const conv=[{role:'user',content:sys+'\n\nFrage: '+hist[0].content},...hist.slice(1)];
   const r=await sample(conv,{cache:false,modelTier:'quick',onText:({text})=>{d.textContent=text}});d.textContent=r.text.trim();hist.push({role:'assistant',content:d.textContent});return}
