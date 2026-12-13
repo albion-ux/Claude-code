@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Azubi-App der JAV</title>
-<meta name="claude:search" content="Klickbarer Prototyp einer internen Azubi-App für den Einzelhandel mit Beispieldaten: Ausbildungsrahmenplan zum Abhaken, Arbeitszeit-Tagebuch mit Foto-Erfassung und Jugendarbeitsschutz-Warnungen, Urlaubsplan, Krankmeldungs-Checkliste, Ausbildungsnachweis aus Stichpunkten, Lernquiz mit Schwerpunkten und Tipps sowie ein KI-Assistent. Neben dem Handy erklärt eine Spalte, wie jede Funktion rechtlich gedacht ist.">
+<meta name="claude:search" content="Klickbarer Prototyp einer internen Azubi-App für den Einzelhandel (Verkäufer/-in, Kaufleute im Einzelhandel, Handelsfachwirt/-in) mit Beispieldaten und geführter Live-Demo: Ausbildungsrahmenplan zum Abhaken, Arbeitszeit-Tagebuch mit Foto-Erfassung und Jugendarbeitsschutz-Warnungen, Urlaubsplan, Krankmeldungs-Checkliste, Ausbildungsnachweis aus Stichpunkten, Lernquiz mit Schwerpunkten und Tipps sowie ein KI-Assistent. Neben dem Handy erklärt eine Spalte, wie jede Funktion rechtlich gedacht ist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -51,7 +51,7 @@ nav.tabs button[aria-current=page]{color:var(--acc2)}
 .mut{color:var(--mut);font-size:14px}
 .meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--acc);border-radius:99px}
-.btn{background:var(--acc);color:#fff;border:0;border-radius:14px;min-height:44px;padding:10px 16px;font-weight:600}
+.btn{hyphens:auto;overflow-wrap:break-word;background:var(--acc);color:#fff;border:0;border-radius:14px;min-height:44px;padding:10px 16px;font-weight:600}
 .btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn:disabled{opacity:.5;cursor:default}
 .chip{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;background:transparent;min-height:36px}
@@ -80,7 +80,7 @@ th{font-weight:600;color:var(--mut);border-top:0}
 .badge.acc{background:var(--acc);color:#fff}
 .tile{background:var(--card);border-radius:18px;padding:14px;border:0;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:96px}
 .tile b{font-size:15px}
-.tbar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.tbar{display:grid;hyphens:auto;overflow-wrap:break-word;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
 .tbar .meter{height:12px}
 .tbar.weak{font-weight:700}
 .tbar.weak .meter i{background:var(--warn)}
@@ -111,6 +111,10 @@ aside .lead{color:var(--mut);margin:0 0 20px;max-width:60ch}
 .steps div{background:var(--card);border-radius:16px;padding:12px 14px;font-size:14px}
 .steps div b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-size:28px;color:var(--acc2);line-height:1}
 .foot{max-width:1240px;margin:auto;color:var(--mut);font-size:13px}
+.tour{background:#111;color:#fff;border-radius:20px;padding:16px 18px;margin-bottom:28px;box-shadow:0 16px 40px -20px rgba(0,0,0,.6)}
+.tour p{margin:8px 0 12px;font-size:17px}
+.tour b{font-family:"Sofia Sans Condensed",sans-serif;font-size:22px}
+@media(max-width:820px){.tour{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;margin:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -118,14 +122,14 @@ aside .lead{color:var(--mut);margin:0 0 20px;max-width:60ch}
 <header class="band top"><div class="in">
   <div><h1>Azubi-App der JAV</h1>
   <p>Klickbarer Prototyp für Azubis im Einzelhandel: Rahmenplan, Zeiten, Urlaub, Krankmeldung, Ausbildungsnachweis, Lernquiz und Assistent in einer internen App.</p></div>
-  <span class="demo">Prototyp mit Beispieldaten · bitte keine echten Daten eingeben</span>
+  <div class="row" style="justify-content:flex-end"><span class="demo">Prototyp mit Beispieldaten · bitte keine echten Daten eingeben</span><button class="demo" id="tourGo" style="border:0;background:#111;color:#fff;min-height:44px;padding:8px 18px">Live-Demo starten</button></div>
 </div></header>
 
 <div class="band"><main>
 <section class="phone" aria-label="App-Vorschau"><div class="app" id="app">
   <div class="bar"><div><b id="ttl">Start</b><br><small id="who">Beispiel-Azubi · 2. Ausbildungsjahr</small></div>
     <select id="beruf" aria-label="Ausbildungsberuf" style="width:auto;min-height:40px;font-size:14px;padding:6px 8px">
-      <option value="kfm">Einzelhandel (3 J.)</option><option value="vk">Verkäufer/-in (2 J.)</option>
+      <option value="kfm">Einzelhandel (3 J.)</option><option value="vk">Verkäufer/-in (2 J.)</option><option value="hfw">Handelsfachwirt/-in</option>
     </select></div>
   <div id="scr"></div>
   <button class="fab" id="fab" aria-label="Assistent öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
@@ -155,6 +159,7 @@ aside .lead{color:var(--mut);margin:0 0 20px;max-width:60ch}
 </div></section>
 
 <aside aria-live="polite">
+  <div class="tour" id="tour" hidden><div class="row sp"><b id="tN"></b><button class="x" id="tX" aria-label="Demo beenden" style="background:rgba(255,255,255,.15);color:inherit">×</button></div><p id="tT"></p><div class="row"><button class="btn sec" id="tB" style="color:inherit;border-color:rgba(255,255,255,.35)">Zurück</button><button class="btn" id="tF">Weiter</button></div></div>
   <h2 id="lt">So ist es rechtlich gedacht</h2>
   <p class="lead" id="ll"></p>
   <div class="law" id="law"></div>
@@ -203,10 +208,19 @@ const PLAN={
  kfm:BASE.concat([
   ['Kaufmännische Steuerung und Kontrolle',['Umsatz- und Kostenkennzahlen auswerten','Inventurdifferenzen analysieren']],
   ['Wahlqualifikationen (Beispiel)',['Beschaffungsorientierte Warenwirtschaft','Personaleinsatz planen']]])};
-const QE=[
+const BN={vk:'Verkäufer/-in',kfm:'Kaufmann/-frau im Einzelhandel',hfw:'Handelsfachwirt/-in'};
+PLAN.hfw=[
+  ['Unternehmensführung und -steuerung',['Rechtsformen und Haftung vergleichen','Kosten- und Leistungsrechnung anwenden','Kennzahlen zu Rentabilität und Liquidität auswerten']],
+  ['Führung und Personalmanagement',['Personalbedarf und Einsatz planen','Mitarbeitergespräche und Zielvereinbarungen führen','Mitbestimmungsrechte des Betriebsrats beachten']],
+  ['Handelsmarketing',['Marketing-Mix für eine Filiale entwickeln','Sortimentspolitik und Eigenmarken bewerten','Kundenbindung planen']],
+  ['Beschaffung und Logistik',['Bedarf ermitteln und Lieferanten bewerten','Logistikkonzepte vergleichen (Zentrallager, Strecke, Cross-Docking)']],
+  ['Wahlhandlungsbereich (Beispiel: Vertriebssteuerung)',['Filialergebnisse analysieren','Maßnahmen zur Umsatzsteigerung ableiten']],
+  ['Ausbildereignung (AEVO)',['Ausbildung planen und vorbereiten','Ausbildung durchführen und abschließen']]];
+const QV=[
   ['Verkauf','Was ist eine offene Frage?',['Haben Sie einen Wunsch?','Wofür möchten Sie das Produkt nutzen?','Darf es das sein?'],1,'Offene W-Fragen bringen Kunden zum Erzählen.'],
   ['Verkauf','Wie reagierst du am besten auf einen Preiseinwand?',['Sofort Rabatt geben','Den Nutzen des Produkts erklären','Das Gespräch beenden'],1,'Nutzenargumentation statt Preisnachlass.'],
   ['Verkauf','Was ist ein Zusatzangebot?',['Ein günstigeres Ersatzprodukt','Eine Ware, die das gekaufte Produkt sinnvoll ergänzt','Ein Gutschein'],1,'Beispiel: zum Grillfleisch passende Gewürze oder Kohle.'],
+  ['Verkauf','Ein Kunde reklamiert verärgert. Was tust du zuerst?',['Ihm erklären, dass er falsch liegt','Ruhig zuhören und Verständnis zeigen','Sofort Geld zurückgeben'],1,'Erst zuhören, dann Sachverhalt klären und eine Lösung nach Betriebsvorgabe anbieten.'],
   ['Kasse','Was tust du bei einem verdächtigen Geldschein?',['Annehmen und später melden','Prüfen (fühlen, sehen, kippen) und Vorgesetzte informieren','Zerreißen'],1,'Prüfmerkmale nutzen und nach Betriebsanweisung handeln.'],
   ['Kasse','Was zeigt der Kassenabschluss?',['Soll- und Ist-Bestand der Kasse','Die Arbeitszeit','Den Lagerbestand'],0,'Abweichungen zwischen Soll und Ist werden dort sichtbar.'],
   ['Kasse','Ab welchem Alter darf Bier verkauft werden?',['14 Jahre','16 Jahre','18 Jahre'],1,'Bier, Wein und Sekt ab 16, Spirituosen und Tabak ab 18 (Jugendschutzgesetz).'],
@@ -226,7 +240,36 @@ const QE=[
   ['WiSo','Wie lange dauert die Probezeit in der Ausbildung?',['1 bis 4 Monate','6 Monate','Bis zur Zwischenprüfung'],0,'§ 20 BBiG: mindestens einen, höchstens vier Monate.'],
   ['WiSo','Wer zahlt die Beiträge zur Unfallversicherung?',['Arbeitnehmer allein','Arbeitgeber allein','Beide je zur Hälfte'],1,'Die gesetzliche Unfallversicherung (Berufsgenossenschaft) zahlt der Arbeitgeber allein.'],
   ['WiSo','Wie viele Samstage im Monat sollen Azubis unter 18 frei haben?',['Mindestens einen','Mindestens zwei','Alle'],1,'§ 16 Abs. 3 JArbSchG: mindestens zwei Samstage im Monat sollen frei bleiben, und für einen Samstag gibt es einen freien Tag in derselben Woche.']];
-const Q={vk:QE,kfm:QE};
+const QK=[
+  ['Steuerung','Wie berechnet sich die Lagerumschlagshäufigkeit?',['Wareneinsatz ÷ durchschnittlicher Lagerbestand','Umsatz ÷ Verkaufsfläche','Lagerbestand ÷ 360'],0,'Je höher der Umschlag, desto kürzer liegt Ware im Lager. Ø Lagerdauer = 360 ÷ Umschlagshäufigkeit.'],
+  ['Steuerung','Umschlagshäufigkeit 12 – wie lange liegt die Ware im Schnitt?',['12 Tage','30 Tage','36 Tage'],1,'360 ÷ 12 = 30 Tage.'],
+  ['Steuerung','Was zeigt die Flächenproduktivität?',['Umsatz je m² Verkaufsfläche','Mitarbeiter je m²','Kosten je Artikel'],0,'Sie macht Abteilungen und Filialen unterschiedlicher Größe vergleichbar.'],
+  ['Steuerung','Was ist eine Inventurdifferenz?',['Abweichung zwischen Soll- und Ist-Bestand','Unterschied zwischen zwei Inventuren','Gewinn aus der Inventur'],0,'Ursachen sind z. B. Diebstahl, Bruch, Verderb oder Buchungsfehler.'],
+  ['Beschaffung','Wie berechnet sich der Meldebestand?',['Tagesverbrauch × Lieferzeit + Mindestbestand','Höchstbestand – Mindestbestand','Jahresbedarf ÷ 12'],0,'Erreicht der Bestand den Meldebestand, wird nachbestellt.'],
+  ['Beschaffung','Was kennzeichnet A-Güter in der ABC-Analyse?',['Hoher Mengenanteil, geringer Wertanteil','Geringer Mengenanteil, hoher Wertanteil','Gleiche Anteile'],1,'A-Güter verdienen die meiste Aufmerksamkeit bei Einkauf und Bestandsführung.'],
+  ['Beschaffung','Was gilt beim Handelskauf zwischen Kaufleuten für Mängel?',['Rüge innerhalb von 2 Jahren','Ware unverzüglich prüfen und Mängel rügen','Keine Rügepflicht'],1,'§ 377 HGB: Sonst gilt die Ware als genehmigt.'],
+  ['Beschaffung','Wann ist ein Lieferant ohne Mahnung im Verzug?',['Immer nach 14 Tagen','Wenn der Liefertermin kalendermäßig bestimmt war','Nie'],1,'Bei einem fest vereinbarten Datum ist keine Mahnung nötig (§ 286 Abs. 2 BGB).'],
+  ['Personal','Wie viel Ruhezeit brauchen Jugendliche zwischen zwei Schichten?',['8 Stunden','11 Stunden','12 Stunden'],2,'§ 13 JArbSchG: mindestens 12 Stunden. Erwachsene: 11 Stunden (§ 5 ArbZG).'],
+  ['Personal','Was gehört in einen Personaleinsatzplan?',['Nur die Namen','Besetzung nach Kundenfrequenz, Arbeitszeitregeln und Urlaub','Die Gehälter'],1,'Ziel: genug Personal zu Stoßzeiten, ohne Gesetze und Tarif zu verletzen.']];
+const QH=[
+  ['Unternehmensführung','Wie berechnet sich der Deckungsbeitrag?',['Umsatz – variable Kosten','Umsatz – Fixkosten','Gewinn + Fixkosten – Steuern'],0,'Der Deckungsbeitrag deckt erst die Fixkosten, danach entsteht Gewinn.'],
+  ['Unternehmensführung','Wann ist die Gewinnschwelle (Break-even) erreicht?',['Wenn der Umsatz die variablen Kosten deckt','Wenn die Deckungsbeiträge die Fixkosten decken','Wenn der Umsatz steigt'],1,'Break-even-Menge = Fixkosten ÷ Stückdeckungsbeitrag.'],
+  ['Unternehmensführung','Wie hoch ist das Mindeststammkapital einer GmbH?',['12.500 €','25.000 €','50.000 €'],1,'25.000 €; die Haftung ist auf das Gesellschaftsvermögen beschränkt.'],
+  ['Unternehmensführung','Was misst die Liquidität 1. Grades?',['Liquide Mittel ÷ kurzfristige Verbindlichkeiten','Eigenkapital ÷ Gesamtkapital','Gewinn ÷ Umsatz'],0,'Sie zeigt, ob kurzfristige Schulden sofort bezahlt werden könnten.'],
+  ['Unternehmensführung','Gewinn 50.000 €, Eigenkapital 500.000 €. Eigenkapitalrentabilität?',['5 %','10 %','50 %'],1,'50.000 ÷ 500.000 × 100 = 10 %.'],
+  ['Führung','Wofür steht SMART bei Zielvereinbarungen?',['Schnell, modern, aktiv, rational, transparent','Spezifisch, messbar, attraktiv, realistisch, terminiert','Sicher, motivierend, angepasst, relevant, teamorientiert'],1,'Gute Ziele sind konkret und überprüfbar.'],
+  ['Führung','Was besagt situative Führung?',['Immer autoritär führen','Der Führungsstil passt sich dem Reifegrad der Mitarbeitenden an','Mitarbeitende führen sich selbst'],1,'Modell nach Hersey und Blanchard: von anweisend bis delegierend.'],
+  ['Führung','Wobei muss der Betriebsrat einer Einstellung zustimmen?',['Nie','In Unternehmen mit mehr als 20 wahlberechtigten Beschäftigten','Nur bei Führungskräften'],1,'§ 99 BetrVG: Einstellung, Eingruppierung, Umgruppierung, Versetzung.'],
+  ['Führung','Wie muss ein Arbeitszeugnis formuliert sein?',['Streng und kritisch','Wahr und wohlwollend','Nur mit Noten'],1,'§ 109 GewO; ein qualifiziertes Zeugnis gibt es auf Verlangen.'],
+  ['Handelsmarketing','Was ist eine Handelsmarke?',['Eine Marke des Herstellers','Eine Eigenmarke des Händlers','Ein eingetragenes Logo der IHK'],1,'Eigenmarken stärken das Profil und die Marge des Händlers.'],
+  ['Handelsmarketing','Was ist Category Management?',['Warengruppen als eigene Geschäftseinheiten steuern, oft mit Herstellern','Kategorien von Kunden bilden','Regale nach Farben sortieren'],0,'Ziel ist, eine Warengruppe aus Kundensicht zu optimieren.'],
+  ['Handelsmarketing','Welche vier Instrumente bilden den klassischen Marketing-Mix?',['Produkt, Preis, Distribution, Kommunikation','Personal, Planung, Preis, Profit','Werbung, Rabatt, Lager, Kasse'],0,'Im Handel kommen oft Sortiment, Standort und Ladengestaltung dazu.'],
+  ['Logistik','Was ist Cross-Docking?',['Einlagerung für mehrere Monate','Umschlag im Verteilzentrum ohne Einlagerung','Direktlieferung an Endkunden'],1,'Ware wird umsortiert und gleich weiter an die Filialen geschickt.'],
+  ['Logistik','Was beschreibt die XYZ-Analyse?',['Den Wert der Artikel','Die Schwankung des Verbrauchs','Den Standort im Lager'],1,'X = gleichmäßiger, Z = stark schwankender Verbrauch.'],
+  ['Logistik','Was ist der Bullwhip-Effekt?',['Schwankungen der Nachfrage verstärken sich entlang der Lieferkette','Ware wird beim Transport beschädigt','Preise sinken bei großen Mengen'],0,'Gegenmittel: Bestands- und Abverkaufsdaten mit Lieferanten teilen.'],
+  ['AEVO','Wie viele Handlungsfelder hat die Ausbildereignungsprüfung?',['2','4','6'],1,'Voraussetzungen prüfen und planen, vorbereiten und einstellen, durchführen, abschließen.'],
+  ['AEVO','Was ist die richtige Reihenfolge der Vier-Stufen-Methode?',['Vormachen, vorbereiten, üben, nachmachen','Vorbereiten, vormachen und erklären, nachmachen, üben','Üben, erklären, prüfen, loben'],1,'Klassische Unterweisungsmethode für praktische Tätigkeiten.']];
+const Q={vk:QV,kfm:QV.concat(QK),hfw:QH};
 const TIPS={
  WiSo:'WiSo-Fragen kommen oft aus BBiG, JArbSchG, Sozialversicherung und Tarifrecht. Lerne mit Karteikarten: Gesetz, Paragraf, Kernaussage.',
  Verkauf:'Spiele Verkaufsgespräche mit anderen Azubis durch: Begrüßung, Bedarf ermitteln, Nutzen erklären, Zusatzangebot, Abschluss.',
@@ -234,10 +277,19 @@ const TIPS={
  Warenwirtschaft:'Folge einer Ware vom Wareneingang bis zum Verkauf und schreib jeden Schritt auf – das ist typischer Prüfungsstoff.',
  Rechnungswesen:'Schreib Handelsspanne, Kalkulationszuschlag und Rohgewinn auf eine Karte und rechne jede Formel an drei Artikeln aus deinem Markt.',
  Marketing:'Geh durch den Markt und ordne Platzierungen den Regalzonen und Verkaufsförderungs-Maßnahmen zu.',
- Recht:'Unterscheide sauber: Gewährleistung (Gesetz), Garantie (freiwillig vom Hersteller), Umtausch (Kulanz). Übe mit Fällen von der Kasse.'};
+ Recht:'Unterscheide sauber: Gewährleistung (Gesetz), Garantie (freiwillig vom Hersteller), Umtausch (Kulanz). Übe mit Fällen von der Kasse.',
+ Steuerung:'Frag nach den Kennzahlen deiner Abteilung und rechne sie nach. Lagerumschlag, Lagerdauer und Flächenproduktivität kommen oft als Rechenaufgabe.',
+ Beschaffung:'Rechne Meldebestand und ABC-Analyse an echten Artikeln. Merke dir die Voraussetzungen für Lieferverzug und Mängelrüge als Prüfschema.',
+ Personal:'Erstelle zur Übung einen Wochen-Schichtplan für deine Abteilung und prüfe ihn gegen Pausen-, Ruhezeit- und Jugendarbeitsschutzregeln.',
+ Unternehmensführung:'Formeln für Deckungsbeitrag, Break-even, Rentabilität und Liquidität auswendig lernen und mit eigenen Zahlen durchrechnen. Rechenweg immer aufschreiben.',
+ Führung:'Lerne Führungsmodelle mit je einem Beispiel aus dem Markt. Bei Mitbestimmungsfragen: Paragraf aus dem BetrVG nennen.',
+ Handelsmarketing:'Analysiere eine Warengruppe deines Markts nach Marketing-Mix: Sortiment, Preis, Platzierung, Kommunikation.',
+ Logistik:'Zeichne den Warenfluss vom Lieferanten bis ins Regal und ordne Zentrallager, Strecke und Cross-Docking zu.',
+ AEVO:'Übe die Unterweisung nach der Vier-Stufen-Methode an einer echten Aufgabe, z. B. Kassenabschluss, und präsentiere sie jemandem.'};
+
 
 /* ---------- state ---------- */
-const KEY='jav-azubi-proto-ekh-v2';
+const KEY='jav-azubi-proto-ekh-v3';
 const seed=()=>{const t=i=>ymd(addD(lastMon,i));return{
  beruf:'kfm',u18:true,soll:37.5,anspruch:30,
  plan:{'kfm-0-0':1,'kfm-0-1':1,'kfm-0-2':1,'kfm-1-0':1,'kfm-1-2':1,'kfm-2-1':1,'kfm-3-0':1,'kfm-3-1':1,'kfm-3-2':1,'kfm-5-0':1,'kfm-5-1':1,'kfm-4-2':1,'vk-0-0':1,'vk-0-1':1,'vk-3-0':1,'vk-5-1':1},
@@ -245,7 +297,9 @@ const seed=()=>{const t=i=>ymd(addD(lastMon,i));return{
  urlaub:[{v:ymd(addD(mon,14)),b:ymd(addD(mon,18)),st:'genehmigt'},{v:ymd(addD(mon,70)),b:ymd(addD(mon,74)),st:'beantragt'}],
  nach:[{w:ymd(addD(lastMon,-7)),n:'Mo: Molkereiprodukte verräumt, MHD kontrolliert\nDi: Berufsschule\nMi: Kasse mit Kassenabschluss\nDo: Warenannahme mit Ausbilderin\nFr: Aktionsfläche Weihnachtsgebäck aufgebaut',t:'Am Montag habe ich Molkereiprodukte verräumt und das MHD kontrolliert. Am Dienstag war Berufsschule. Am Mittwoch habe ich an der Kasse gearbeitet und den Kassenabschluss gemacht. Am Donnerstag habe ich zusammen mit meiner Ausbilderin die Warenannahme durchgeführt. Am Freitag habe ich die Aktionsfläche für Weihnachtsgebäck aufgebaut.',tags:[1,3,4,5],st:'abgezeichnet'},
       {w:ymd(lastMon),n:'Mo: Obst und Gemüse, Frischekontrolle\nDi: Berufsschule (Kaufvertrag, Gewährleistung)\nMi: Spätschicht Kasse\nDo: Kundin bei Reklamation beraten\nSa: Getränkeabteilung, Leergut',t:'',tags:[1,3,8],st:'Entwurf'}],
- quiz:{Verkauf:[5,7],Kasse:[6,6],Warenwirtschaft:[3,6],Rechnungswesen:[1,4],Marketing:[2,3],Recht:[2,5],WiSo:[3,4]},
+ quiz:{vk:{Verkauf:[5,7],Kasse:[6,6],Warenwirtschaft:[3,6],Rechnungswesen:[1,4],Marketing:[2,3],Recht:[2,5],WiSo:[3,4]},
+  kfm:{Verkauf:[5,7],Kasse:[6,6],Warenwirtschaft:[4,6],Rechnungswesen:[3,5],Marketing:[2,3],Recht:[3,5],WiSo:[3,4],Steuerung:[1,4],Beschaffung:[2,5],Personal:[2,3]},
+  hfw:{Unternehmensführung:[2,6],Führung:[4,5],Handelsmarketing:[3,4],Logistik:[1,3],AEVO:[3,3]}},
  tab:'start'}};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()}
@@ -272,7 +326,7 @@ const workdays=(v,b)=>{let n=0;for(let d=parse(v);d<=parse(b);d=addD(d,1))if(d.g
 const planPct=(b,i)=>{const s=PLAN[b][i][1];return s.filter((_,j)=>S.plan[b+'-'+i+'-'+j]).length/s.length};
 const planTotal=b=>{let a=0,n=0;PLAN[b].forEach((p,i)=>p[1].forEach((_,j)=>{n++;if(S.plan[b+'-'+i+'-'+j])a++}));return[a,n]};
 const topics=b=>[...new Set(Q[b].map(q=>q[0]))];
-const rate=t=>{const r=S.quiz[t];return r&&r[1]?r[0]/r[1]:null};
+const rate=t=>{const r=(S.quiz[S.beruf]||{})[t];return r&&r[1]?r[0]/r[1]:null};
 const weakest=b=>topics(b).map(t=>[t,rate(t)??0]).sort((a,b)=>a[1]-b[1]);
 
 /* ---------- screens ---------- */
@@ -301,7 +355,7 @@ V.start=()=>{
  <p class="mut">Termine sind Beispiele.</p>`};
 V.plan=()=>{
  const b=S.beruf,[a,n]=planTotal(b);
- return `<h2>Ausbildungs&shy;rahmenplan</h2><p class="mut" style="margin-top:0">${a} von ${n} Lernzielen abgehakt. Gemeinsam mit deinem Ausbilder bestätigen.</p>`+
+ return (b==='hfw'?`<h2>Prüfungs&shy;bereiche</h2><p class="mut" style="margin-top:0">${a} von ${n} Themen erledigt. Vereinfacht nach der Fortbildungsverordnung Handelsfachwirt/-in.</p>`:`<h2>Ausbildungs&shy;rahmenplan</h2><p class="mut" style="margin-top:0">${a} von ${n} Lernzielen abgehakt. Gemeinsam mit deinem Ausbilder bestätigen.</p>`)+
  PLAN[b].map((p,i)=>{const pc=planPct(b,i);return `<details class="pos"${i===3?' open':''}><summary><b>${esc(p[0])}</b><span class="${pc===1?'okc':'mut'}">${Math.round(pc*100)} %</span><span class="meter"><i style="width:${pc*100}%"></i></span></summary>`+
  p[1].map((s,j)=>{const k=b+'-'+i+'-'+j;return `<label class="chk"><input type="checkbox" data-plan="${k}"${S.plan[k]?' checked':''}><span>${esc(s)}</span></label>`}).join('')+`</details>`}).join('');
 };
@@ -323,7 +377,7 @@ V.zeit=()=>{
   if(it.length>5)wn.push('Mehr als 5 Arbeitstage – Jugendliche haben eine Fünf-Tage-Woche (§ 15 JArbSchG).');
   const sa=it.find(x=>parse(x.d).getDay()===6&&!x.s);
   if(sa){const m=sa.d.slice(0,7),n=S.times.filter(x=>x.d.slice(0,7)===m&&parse(x.d).getDay()===6&&!x.s).length;
-   wn.push('Samstagsarbeit: Dafür steht dir ein freier Tag in derselben Woche zu'+(it.length>=5?' – in dieser Woche fehlt er':'')+' (§ 16 Abs. 3 JArbSchG).');
+   wn.push('Samstagsarbeit: Dafür steht dir ein freier Tag in derselben Woche zu'+(it.filter(x=>parse(x.d).getDay()%6).length>=5?' – in dieser Woche fehlt er':'')+' (§ 16 Abs. 3 JArbSchG).');
    if(n>2)wn.push(n+' Samstage in diesem Monat – mindestens zwei sollen frei bleiben (§ 16 Abs. 3 JArbSchG).')}}
  if(ov>0)wn.push(hh(ov)+' über deinem Wochensoll – Überstunden müssen vergütet oder mit Freizeit ausgeglichen werden (§ 17 Abs. 7 BBiG).');
  const wkw=wn.map(x=>'<div class="warnbox">'+esc(x)+'</div>').join('');
@@ -363,7 +417,7 @@ V.lern=()=>{
  ts.map(([t,r],k)=>`<div class="tbar${k<2?' weak':''}"><span>${esc(t)}</span><span class="meter"><i style="width:${r*100}%"></i></span><span>${Math.round(r*100)} %</span></div>`).join('')+
  `</div><div class="card"><b>Tipp für ${esc(weak)}</b><p style="margin:4px 0 0">${esc(TIPS[weak]||'')}</p></div>
  <div class="g2"><button class="btn" id="qweak">${esc(weak)} üben</button><button class="btn sec" id="qmix">Gemischtes Quiz</button></div>
- <p class="mut">Eigene Übungsfragen nach dem Rahmenplan, keine IHK-Originalaufgaben. Ergebnisse bleiben auf deinem Gerät.</p>`};
+ <p class="mut">${Q[b].length} eigene Übungsfragen für ${BN[b]}${b==='kfm'?' (inkl. Verkäufer-Grundlagen)':''}, keine IHK-Originalaufgaben. Ergebnisse bleiben auf deinem Gerät.</p>`};
 
 /* ---------- legal notes ---------- */
 const LAW={
@@ -449,14 +503,14 @@ async function ask(txt){
 
 /* ---------- OCR demo ---------- */
 function ocr(file){
- const url=URL.createObjectURL(file);$('#ocr').hidden=false;
+ const url=file?URL.createObjectURL(file):'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180"><rect width="400" height="180" fill="#f4f1ee"/><text x="20" y="34" font-family="sans-serif" font-size="18" font-weight="700">Dienstplan KW (Beispiel)</text>'+[0,1,2,3].map(i=>'<rect x="20" y="'+(52+i*30)+'" width="360" height="24" fill="'+(i===1?'#ffd9cc':'#fff')+'"/><text x="30" y="'+(69+i*30)+'" font-family="sans-serif" font-size="14">'+(i===1?'Ich · 08:00–16:30 · 30 min':'Kollegin/Kollege · ausgeblendet')+'</text>').join('')+'</svg>');$('#ocr').hidden=false;
  $('#ocrBody').innerHTML=`<img src="${url}" alt="Dein Foto" style="max-height:180px;border-radius:12px;object-fit:cover;width:100%"><p class="mut">Texterkennung auf dem Gerät … (Demo)</p>`;
  setTimeout(()=>{
   $('#ocrBody').innerHTML=`<div class="card"><b>Erkannt (Demo-Werte)</b><p class="mut" style="margin:2px 0 8px">Nur deine eigene Zeile wurde übernommen. Bitte prüfen.</p>
   <div class="g2"><div><label class="f" for="od">Datum</label><input type="date" id="od" value="${ymd(today)}"></div><div><label class="f" for="op">Pause (min)</label><input type="number" id="op" value="30"></div>
   <div><label class="f" for="oa">Beginn</label><input type="time" id="oa" value="08:00"></div><div><label class="f" for="oe">Ende</label><input type="time" id="oe" value="16:30"></div></div></div>
   <button class="btn" id="ook" style="width:100%">Übernehmen und Foto löschen</button>`;
-  URL.revokeObjectURL(url)},900)}
+  if(file)URL.revokeObjectURL(url)},900)}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
@@ -481,7 +535,7 @@ document.addEventListener('click',e=>{
  if(t.id==='sign'){cur.st='abgezeichnet';return render()}
  if(t.id==='newwk'){const nw=ymd(addD(parse(cur.w),7));S.nach.push({w:nw,n:'',t:'',tags:[],st:'Entwurf'});return render()}
  if(t.id==='qweak'||t.id==='qmix'){const b=S.beruf,w=weakest(b)[0][0];const pool=Q[b].map((q,i)=>[q,i]).filter(([q])=>t.id==='qmix'||q[0]===w).map(x=>x[1]);quiz={pool,i:pool[Math.floor(Math.random()*pool.length)],a:null};return render()}
- if(t.dataset.ans&&quiz){const q=Q[S.beruf][quiz.i];quiz.a=+t.dataset.ans;const r=S.quiz[q[0]]||(S.quiz[q[0]]=[0,0]);r[1]++;if(quiz.a===q[3])r[0]++;return render()}
+ if(t.dataset.ans&&quiz){const q=Q[S.beruf][quiz.i];quiz.a=+t.dataset.ans;const qs=S.quiz[S.beruf]||(S.quiz[S.beruf]={}),r=qs[q[0]]||(qs[q[0]]=[0,0]);r[1]++;if(quiz.a===q[3])r[0]++;return render()}
  if(t.id==='qnext'){const p=quiz.pool.filter(i=>i!==quiz.i);quiz={pool:quiz.pool,i:(p.length?p:quiz.pool)[Math.floor(Math.random()*(p.length||quiz.pool.length))],a:null};return render()}
  if(t.id==='qend'){quiz=null;return render()}
 });
@@ -497,6 +551,30 @@ document.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.id==='uform'){const v=$('#uv').value,b=$('#ub').value;if(v&&b&&v<=b){S.urlaub.push({v,b,st:'Wunsch'});render()}}});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')ask($('#q').value)});
 $('#sugg').innerHTML=SUGG.map(s=>`<button class="chip" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+/* ---------- live demo ---------- */
+const close=()=>['chat','krank','ocr'].forEach(i=>$('#'+i).hidden=true);
+const setB=b=>{S.beruf=b;quiz=null};
+const TOUR=[
+ ['Start','Die Startseite zeigt auf einen Blick: Fortschritt im Rahmenplan, Arbeitszeit der letzten Woche, Urlaub, offene Nachweise und den eigenen Lernschwerpunkt.',()=>{setB('kfm');go('start')}],
+ ['Krankmeldung','Nur eine Checkliste: was zu tun ist und wen man anruft. Keine Diagnose, nichts wird gespeichert.',()=>{go('start');$('#krank').hidden=false}],
+ ['Rahmenplan','Azubi und Ausbilder haken gemeinsam ab, was schon vermittelt wurde. Lücken werden sichtbar.',()=>go('plan')],
+ ['Arbeitszeit-Tagebuch','Bleibt nur auf dem Handy. Die App warnt nach Jugendarbeitsschutzgesetz – hier z. B. Spätschicht bis 20:30 Uhr, fehlende Pause und der Ausgleichstag für Samstagsarbeit.',()=>go('zeit')],
+ ['Zeiten per Foto','Foto vom Dienstplan: Erkannt wird nur die eigene Zeile, Kollegen werden ausgeblendet, das Foto wird danach gelöscht.',()=>{go('zeit');ocr(null)}],
+ ['Ausbildungsnachweis','Der Azubi schreibt Stichpunkte. Die KI formuliert daraus jetzt live einen Text – ohne etwas hinzuzuerfinden. Danach bestätigt der Azubi und der Ausbilder zeichnet ab.',()=>{go('nach');setTimeout(formulate,300)}],
+ ['Lernschwerpunkte','Je nach Ausbildung eigene Fragen. Die schwächsten Themen stehen oben, dazu ein passender Lerntipp.',()=>{setB('kfm');go('lern')}],
+ ['Quiz','Eine Frage aus dem Schwerpunkt – nach der Antwort gibt es sofort eine Erklärung.',()=>{go('lern');$('#qweak').click()}],
+ ['Verkäufer/-in','Wer Verkäufer/-in lernt, bekommt nur die Grundlagen-Fragen und den passenden Rahmenplan.',()=>{setB('vk');go('lern')}],
+ ['Handelsfachwirt/-in','Im Abiturientenprogramm: eigene Prüfungsbereiche und Fragen zu Unternehmensführung, Führung, Handelsmarketing, Logistik und AEVO.',()=>{setB('hfw');go('lern')}],
+ ['Assistent','Der Chatbot sagt klar, dass er eine KI ist, und verweist bei Konflikten an die JAV. Die Frage wird jetzt live gestellt.',()=>{setB('kfm');go('start');$('#chat').hidden=false;$('#msgs').innerHTML='';hist.length=0;ask('Muss ich jeden Samstag arbeiten?')}],
+ ['Fertig','Nächster Schritt: Idee in der JAV beschließen, dann mit Betriebsrat, Ausbildungsleitung, IT und Datenschutz besprechen. Fragen?',()=>{close();setB('kfm');go('start')}]];
+let ti=-1;
+function step(i){ti=i;close();const[n,t,f]=TOUR[i];$('#tour').hidden=false;$('#tN').textContent=(i+1)+' / '+TOUR.length+' · '+n;$('#tT').textContent=t;$('#tB').disabled=i===0;$('#tF').textContent=i===TOUR.length-1?'Demo beenden':'Weiter';f();
+ if(innerWidth<=820)$('#app').scrollIntoView({block:'start'});else $('.phone').scrollIntoView({block:'nearest'})}
+$('#tourGo').addEventListener('click',()=>{S=seed();save();step(0)});
+$('#tF').addEventListener('click',()=>ti<TOUR.length-1?step(ti+1):($('#tour').hidden=true,close()));
+$('#tB').addEventListener('click',()=>ti>0&&step(ti-1));
+$('#tX').addEventListener('click',()=>{$('#tour').hidden=true;close()});
+document.addEventListener('keydown',e=>{if($('#tour').hidden||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')$('#tF').click();if(e.key==='ArrowLeft')$('#tB').click()});
 render();
 }
 </script>
