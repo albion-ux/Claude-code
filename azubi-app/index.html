@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azubi-App der JAV</title>
+<meta name="claude:search" content="Klickbarer Prototyp einer internen Azubi-App mit Beispieldaten: Ausbildungsrahmenplan zum Abhaken, Arbeitszeit-Tagebuch mit Foto-Erfassung und Jugendarbeitsschutz-Warnungen, Urlaubsplan, Krankmeldungs-Checkliste, Ausbildungsnachweis aus Stichpunkten, Lernquiz mit Schwerpunkten und Tipps sowie ein KI-Assistent. Neben dem Handy erklärt eine Spalte, wie jede Funktion rechtlich gedacht ist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f4efec);--mut:light-dark(#5b5552,#b3aaa5);--line:light-dark(#e6e1de,#2e2522);--card:light-dark(#f6f3f1,#1d1613);--acc:#ff4a1c;--acc2:light-dark(#d93a10,#ff6a42);--ok:light-dark(#1f7a3e,#5ccf86);--warn:light-dark(#a35b00,#ffb547);--shell:light-dark(#111,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{background:var(--acc);color:#fff}
+.top .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(36px,6vw,56px)}
+.top p{margin:6px 0 0;max-width:60ch}
+.demo{font-size:14px;background:#fff;color:#111;border-radius:999px;padding:6px 14px;font-weight:600}
+main{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+/* phone */
+.phone{background:var(--shell);border-radius:44px;padding:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.app{background:var(--bg);border-radius:34px;overflow:hidden;height:min(820px,88vh);min-height:620px;display:flex;flex-direction:column;position:relative}
+@media(max-width:820px){.phone{padding:0;background:none;box-shadow:none;border-radius:0}.app{border-radius:20px;border:1px solid var(--line);height:auto;min-height:0}#scr{max-height:none!important}}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 10px;border-bottom:1px solid var(--line)}
+.bar b{font-family:"Sofia Sans Condensed",sans-serif;font-size:24px;font-weight:800}
+.bar small{color:var(--mut);font-size:13px}
+#scr{flex:1;overflow-y:auto;padding:16px 18px 96px}
+nav.tabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:4px 4px 8px}
+@media(max-width:820px){nav.tabs{position:sticky;bottom:0}}
+nav.tabs button{background:none;border:0;min-height:52px;font-size:13px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:12px}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button[aria-current=page]{color:var(--acc2)}
+.fab{position:absolute;right:16px;bottom:84px;width:56px;height:56px;border-radius:50%;background:var(--acc);color:#fff;border:0;display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(255,74,28,.6)}
+@media(max-width:820px){.fab{position:fixed;bottom:20px}}
+.fab svg{width:26px;height:26px}
+/* content */
+#scr h2{font-size:30px;margin:4px 0 12px}
+#scr h3{font-size:20px;margin:20px 0 8px}
+.card{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{justify-content:space-between}
+.big{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:40px;line-height:1}
+.mut{color:var(--mut);font-size:14px}
+.meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:14px;min-height:44px;padding:10px 16px;font-weight:600}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.chip{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;background:transparent;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk:first-of-type{border-top:0}
+.chk input{width:22px;height:22px;accent-color:var(--acc);flex:none;margin-top:1px}
+details.pos{background:var(--card);border-radius:16px;margin-bottom:10px;padding:0 16px}
+details.pos summary{list-style:none;padding:14px 0;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+details.pos summary::-webkit-details-marker{display:none}
+details.pos summary .meter{grid-column:1/-1;height:6px}
+details.pos[open]{padding-bottom:6px}
+label.f{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input[type=text],input[type=date],input[type=time],input[type=number],textarea,select{width:100%;font-size:16px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical;min-height:110px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 4px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);border-top:0}
+.w{color:var(--warn);font-weight:600}
+.okc{color:var(--ok);font-weight:600}
+.warnbox{border-left:4px solid var(--warn);background:var(--card);padding:10px 14px;border-radius:0 12px 12px 0;margin:8px 0;font-size:14px}
+.badge{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--line)}
+.badge.ok{background:var(--ok);color:var(--bg)}
+.badge.acc{background:var(--acc);color:#fff}
+.tile{background:var(--card);border-radius:18px;padding:14px;border:0;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:96px}
+.tile b{font-size:15px}
+.tbar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.tbar .meter{height:12px}
+.tbar.weak{font-weight:700}
+.tbar.weak .meter i{background:var(--warn)}
+.ans{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;min-height:48px}
+.ans.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.ans.x{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--bg))}
+/* sheets */
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;z-index:5}
+@media(max-width:820px){.sheet{position:fixed}}
+.sheet[hidden]{display:none}
+.sheet>div{background:var(--bg);width:100%;max-height:88%;border-radius:24px 24px 0 0;padding:18px;display:flex;flex-direction:column;overflow:auto}
+.sheet h2{font-size:28px;margin-bottom:6px}
+.x{float:right;background:var(--card);border:0;border-radius:50%;width:44px;height:44px;font-size:22px;line-height:1}
+#msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-height:240px;padding:8px 0}
+.m{max-width:85%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;font-size:15px}
+.m.u{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:6px}
+.m.a{align-self:flex-start;background:var(--card);border-bottom-left-radius:6px}
+/* legal aside */
+aside h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+aside .lead{color:var(--mut);margin:0 0 20px;max-width:60ch}
+.law{display:grid;gap:14px}
+.law div{border-top:3px solid var(--ink);padding-top:10px}
+.law div.hot{border-color:var(--acc)}
+.law b{display:block;font-size:17px}
+.law p{margin:4px 0 0;max-width:62ch}
+.law small{display:block;color:var(--mut);margin-top:4px;font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:28px}
+.steps div{background:var(--card);border-radius:16px;padding:12px 14px;font-size:14px}
+.steps div b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-size:28px;color:var(--acc2);line-height:1}
+.foot{max-width:1240px;margin:auto;color:var(--mut);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+  <div><h1>Azubi-App der JAV</h1>
+  <p>Klickbarer Prototyp: Rahmenplan, Zeiten, Urlaub, Krankmeldung, Ausbildungsnachweis, Lernquiz und Assistent in einer internen App.</p></div>
+  <span class="demo">Prototyp mit Beispieldaten · bitte keine echten Daten eingeben</span>
+</div></header>
+
+<div class="band"><main>
+<section class="phone" aria-label="App-Vorschau"><div class="app" id="app">
+  <div class="bar"><div><b id="ttl">Start</b><br><small id="who">Beispiel-Azubi · 2. Ausbildungsjahr</small></div>
+    <select id="beruf" aria-label="Ausbildungsberuf" style="width:auto;min-height:40px;font-size:14px;padding:6px 8px">
+      <option value="fiae">Fachinformatik AE</option><option value="ekh">Kaufmann/-frau Einzelhandel</option>
+    </select></div>
+  <div id="scr"></div>
+  <button class="fab" id="fab" aria-label="Assistent öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
+  <nav class="tabs" id="tabs"></nav>
+
+  <div class="sheet" id="chat" hidden><div>
+    <div><button class="x" data-close="chat" aria-label="Schließen">×</button><h2>Assistent</h2>
+    <p class="mut" style="margin:0">Du sprichst mit einer KI. Antworten können Fehler enthalten und sind keine Rechtsberatung – im Zweifel die JAV fragen. Gib keine Namen oder Gesundheitsdaten ein.</p></div>
+    <div id="msgs" aria-live="polite"></div>
+    <div class="row" style="flex-wrap:nowrap"><input type="text" id="q" placeholder="z. B. Muss ich Überstunden machen?" aria-label="Frage"><button class="btn" id="send">Senden</button></div>
+    <div class="row" id="sugg" style="margin-top:8px"></div>
+  </div></div>
+
+  <div class="sheet" id="krank" hidden><div>
+    <div><button class="x" data-close="krank" aria-label="Schließen">×</button><h2>Krank – was jetzt?</h2>
+    <p class="mut" style="margin:0 0 8px">Die App speichert hier nichts und fragt keine Diagnose ab. Sie zeigt dir nur, was du tun musst.</p></div>
+    <label class="chk"><input type="checkbox"><span><b>Vor Schichtbeginn melden</b><br><span class="mut">Ausbildungsleitung oder Marktleitung anrufen (Beispielnummer 0555 123456). Die Meldung muss unverzüglich erfolgen (§ 5 EFZG).</span></span></label>
+    <label class="chk"><input type="checkbox"><span><b>Berufsschule informieren</b><br><span class="mut">Nur wenn du an einem Schultag krank bist – nach den Regeln deiner Schule.</span></span></label>
+    <label class="chk"><input type="checkbox"><span><b>Zum Arzt, wenn nötig</b><br><span class="mut">Gesetzlich ab dem 4. Kalendertag, wenn der Arbeitgeber es nicht früher verlangt – schau in deinen Vertrag. Die AU ruft der Arbeitgeber elektronisch bei der Krankenkasse ab (eAU).</span></span></label>
+    <label class="chk"><input type="checkbox"><span><b>Die Diagnose geht niemanden etwas an</b><br><span class="mut">Du musst nur sagen, dass du arbeitsunfähig bist und wie lange voraussichtlich.</span></span></label>
+  </div></div>
+
+  <div class="sheet" id="ocr" hidden><div>
+    <div><button class="x" data-close="ocr" aria-label="Schließen">×</button><h2>Zeiten aus Foto</h2></div>
+    <div id="ocrBody"></div>
+  </div></div>
+</div></section>
+
+<aside aria-live="polite">
+  <h2 id="lt">So ist es rechtlich gedacht</h2>
+  <p class="lead" id="ll"></p>
+  <div class="law" id="law"></div>
+  <div class="steps">
+    <div><b>1</b>JAV beschließt das Projekt</div>
+    <div><b>2</b>Prototyp vorstellen: Betriebsrat, Ausbildungsleitung</div>
+    <div><b>3</b>IT und Datenschutz: Hosting, Login, Folgenabschätzung</div>
+    <div><b>4</b>Betriebsvereinbarung über den Betriebsrat</div>
+    <div><b>5</b>Pilot, dann intern verteilen</div>
+  </div>
+</aside>
+</main></div>
+<p class="band foot" style="padding-top:0">Rahmenplan-Punkte sind vereinfacht nach den Ausbildungsverordnungen; Quizfragen sind eigene Fragen, keine IHK-Originalaufgaben. Keine Rechtsberatung – die finale Prüfung machen Datenschutzbeauftragter und Betriebsrat.</p>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const fmt=s=>{const d=parse(s);return WD[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.'};
+const today=new Date();today.setHours(0,0,0,0);
+const mon=addD(today,-((today.getDay()+6)%7));
+const lastMon=addD(mon,-7);
+const ic={
+ start:'<path d="M3 11l9-7 9 7v9H3z"/>',plan:'<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+ zeit:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',nach:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',lern:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'};
+const TABS=[['start','Start'],['plan','Plan'],['zeit','Zeiten'],['nach','Nachweis'],['lern','Lernen']];
+
+/* ---------- data ---------- */
+const PLAN={
+ fiae:[
+  ['Planen und Durchführen von Arbeitsaufgaben',['Aufträge im Team abstimmen','Zeit- und Ressourcenplanung erstellen','Ergebnisse präsentieren']],
+  ['Kunden informieren und beraten',['Kundenanforderungen aufnehmen','Lösungen erklären und dokumentieren']],
+  ['IT-Systeme und Lösungen beurteilen',['Hardware und Software vergleichen','Kosten und Wirtschaftlichkeit bewerten']],
+  ['IT-Lösungen entwickeln und betreuen',['Programmiersprache und Werkzeuge einsetzen','Datenbankabfragen erstellen','Schnittstellen nutzen']],
+  ['Qualitätssicherung',['Tests planen und durchführen','Fehler analysieren und dokumentieren']],
+  ['IT-Sicherheit und Datenschutz',['Schutzbedarf ermitteln','Datenschutzregeln anwenden']],
+  ['Softwareanwendungen konzipieren und umsetzen',['Anforderungen modellieren (z. B. UML)','Benutzeroberflächen gestalten','Code versionieren und reviewen']],
+  ['Qualität von Softwareanwendungen sichern',['Unit- und Integrationstests schreiben','Code-Qualität messen und verbessern']]],
+ ekh:[
+  ['Der Ausbildungsbetrieb',['Aufbau und Organisation kennen','Rechte und Pflichten aus dem Ausbildungsvertrag']],
+  ['Warensortiment',['Sortiment und Warengruppen beschreiben','Qualitätsmerkmale erklären']],
+  ['Grundlagen von Beratung und Verkauf',['Kundenbedürfnisse erkennen','Kunden freundlich ansprechen']],
+  ['Servicebereich Kasse',['Kasse eröffnen und abrechnen','Zahlungsarten abwickeln']],
+  ['Marketinggrundlagen',['Waren verkaufsfördernd platzieren','Aktionen mitgestalten']],
+  ['Warenwirtschaft',['Waren annehmen und prüfen','Bestände pflegen, Inventur']],
+  ['Grundlagen des Rechnungswesens',['Kennzahlen lesen','Preise kalkulieren']],
+  ['Verkaufsgespräche kundenorientiert führen',['Einwände behandeln','Zusatzangebote machen']],
+  ['Besondere Verkaufssituationen',['Reklamationen bearbeiten','Konfliktsituationen lösen']]]};
+const Q={
+ fiae:[
+  ['Programmierung','Was beschreibt eine Schleife am besten?',['Eine Wiederholung von Anweisungen','Eine Verzweigung nach Bedingung','Eine Variable mit festem Wert'],0,'Schleifen (for, while) wiederholen Code, bis eine Bedingung nicht mehr gilt.'],
+  ['Programmierung','Was ist der Vorteil von Unit-Tests?',['Sie ersetzen die Dokumentation','Sie prüfen kleine Einheiten automatisch','Sie machen Code schneller'],1,'Unit-Tests prüfen einzelne Funktionen und zeigen Fehler früh.'],
+  ['Datenbanken','Welche SQL-Anweisung liest Daten aus?',['INSERT','UPDATE','SELECT'],2,'SELECT liest, INSERT fügt ein, UPDATE ändert.'],
+  ['Datenbanken','Wozu dient ein Primärschlüssel?',['Er verschlüsselt die Tabelle','Er identifiziert jeden Datensatz eindeutig','Er sortiert die Tabelle'],1,'Ein Primärschlüssel ist eindeutig und darf nicht leer sein.'],
+  ['Datenbanken','Was verbindet ein JOIN?',['Zeilen aus mehreren Tabellen','Zwei Datenbankserver','Spalten zu einem Index'],0,'JOIN verknüpft Tabellen über gemeinsame Schlüssel.'],
+  ['Netzwerk','Wie viele Hosts passen in ein /24-Netz (IPv4)?',['256','254','255'],1,'256 Adressen minus Netz- und Broadcast-Adresse = 254 Hosts.'],
+  ['Netzwerk','Welches Protokoll löst Namen in IP-Adressen auf?',['DHCP','DNS','FTP'],1,'DNS übersetzt Namen, DHCP vergibt Adressen.'],
+  ['IT-Sicherheit','Was gehört NICHT zu den Schutzzielen?',['Vertraulichkeit','Verfügbarkeit','Geschwindigkeit'],2,'Die klassischen Schutzziele: Vertraulichkeit, Integrität, Verfügbarkeit.'],
+  ['IT-Sicherheit','Was ist Phishing?',['Ein Backup-Verfahren','Täuschung, um an Zugangsdaten zu kommen','Ein Verschlüsselungsstandard'],1,'Bei Phishing werden Opfer z. B. per Mail auf gefälschte Seiten gelockt.'],
+  ['WiSo','Wie lange dauert die Probezeit in der Ausbildung?',['1 bis 4 Monate','6 Monate','Bis zur Zwischenprüfung'],0,'§ 20 BBiG: mindestens einen, höchstens vier Monate.'],
+  ['WiSo','Wer zahlt die Beiträge zur Unfallversicherung?',['Arbeitnehmer allein','Arbeitgeber allein','Beide je zur Hälfte'],1,'Die gesetzliche Unfallversicherung (Berufsgenossenschaft) zahlt der Arbeitgeber allein.']],
+ ekh:[
+  ['Verkauf','Was ist eine offene Frage?',['Haben Sie einen Wunsch?','Wofür möchten Sie das Gerät nutzen?','Darf es das sein?'],1,'Offene W-Fragen bringen Kunden zum Erzählen.'],
+  ['Verkauf','Wie reagierst du am besten auf einen Preiseinwand?',['Sofort Rabatt geben','Den Nutzen des Produkts erklären','Das Gespräch beenden'],1,'Nutzenargumentation statt Preisnachlass.'],
+  ['Kasse','Was tust du bei einem verdächtigen Geldschein?',['Annehmen und später melden','Prüfen (fühlen, sehen, kippen) und Vorgesetzte informieren','Zerreißen'],1,'Prüfmerkmale nutzen und nach Betriebsanweisung handeln.'],
+  ['Kasse','Was zeigt ein Kassenbericht?',['Den Soll- und Ist-Bestand der Kasse','Die Arbeitszeit','Den Lagerbestand'],0,'Abweichungen zwischen Soll und Ist werden dort sichtbar.'],
+  ['Warenwirtschaft','Was prüfst du bei der Warenannahme zuerst?',['Den Preis im Regal','Menge und äußere Beschaffenheit','Die Werbung'],1,'Sofort prüfen: Anzahl, Verpackung, Schäden – Mängel auf dem Lieferschein vermerken.'],
+  ['Warenwirtschaft','Was bedeutet FIFO?',['First in, first out','Fast in, fast out','Fehlbestand im Filialorganisation'],0,'Ältere Ware zuerst verkaufen, besonders bei Frischware.'],
+  ['Rechnungswesen','Wie berechnet sich der Rohgewinn?',['Umsatz minus Wareneinsatz','Umsatz minus Personalkosten','Gewinn minus Steuern'],0,'Rohgewinn = Nettoumsatz – Wareneinsatz.'],
+  ['Rechnungswesen','Was ist die Umschlagshäufigkeit?',['Wie oft der Lagerbestand im Jahr verkauft wird','Wie oft Kunden wiederkommen','Wie oft die Kasse geöffnet wird'],0,'Wareneinsatz ÷ durchschnittlicher Lagerbestand.'],
+  ['Marketing','Wo liegt die Sichtzone im Regal?',['Bodenzone','Augenhöhe','Über Kopf'],1,'Die Sichtzone in Augenhöhe verkauft am besten.'],
+  ['WiSo','Wie lange dauert die Probezeit in der Ausbildung?',['1 bis 4 Monate','6 Monate','Bis zur Zwischenprüfung'],0,'§ 20 BBiG: mindestens einen, höchstens vier Monate.'],
+  ['WiSo','Wer zahlt die Beiträge zur Unfallversicherung?',['Arbeitnehmer allein','Arbeitgeber allein','Beide je zur Hälfte'],1,'Die gesetzliche Unfallversicherung (Berufsgenossenschaft) zahlt der Arbeitgeber allein.']]};
+const TIPS={
+ Programmierung:'Schreibe Pseudocode zuerst und erkläre ihn laut. Alte Aufgaben ähnlicher Art mit Stift auf Papier lösen – in der Prüfung gibt es keine IDE.',
+ Datenbanken:'Zeichne zu jeder Aufgabe erst das ER-Modell. Übe SELECT mit JOIN, GROUP BY und HAVING an einer kleinen Beispieldatenbank.',
+ Netzwerk:'Subnetting täglich 10 Minuten üben, bis du /24 bis /30 im Kopf rechnest. Merke dir die Schichten des OSI-Modells mit einem Merksatz.',
+ 'IT-Sicherheit':'Lerne die Schutzziele und je ein Beispiel für eine Maßnahme. Verknüpfe Begriffe mit Fällen aus deinem Betrieb.',
+ WiSo:'WiSo-Fragen kommen oft aus BBiG, JArbSchG, Sozialversicherung und Tarifrecht. Lerne mit Karteikarten: Gesetz, Paragraf, Kernaussage.',
+ Verkauf:'Spiele Verkaufsgespräche mit anderen Azubis durch: Begrüßung, Bedarf ermitteln, Nutzen erklären, Abschluss.',
+ Kasse:'Wiederhole Abläufe zum Kassenabschluss und zu Zahlungsarten an echten Belegen aus dem Markt (ohne Kundendaten).',
+ Warenwirtschaft:'Folge einer Ware vom Wareneingang bis zum Verkauf und schreib jeden Schritt auf – das ist typischer Prüfungsstoff.',
+ Rechnungswesen:'Formeln auf einen Spickzettel schreiben und jede Formel an 3 Beispielen rechnen. Einheiten immer mitschreiben.',
+ Marketing:'Geh durch den Markt und ordne Platzierungen den Regalzonen und Verkaufsförderungs-Maßnahmen zu.'};
+
+/* ---------- state ---------- */
+const KEY='jav-azubi-proto-v1';
+const seed=()=>{const t=i=>ymd(addD(lastMon,i));return{
+ beruf:'fiae',u18:true,soll:39,anspruch:30,
+ plan:{'fiae-0-0':1,'fiae-0-1':1,'fiae-1-0':1,'fiae-3-0':1,'fiae-3-1':1,'fiae-4-0':1,'fiae-5-1':1,'fiae-6-2':1,'ekh-0-0':1,'ekh-0-1':1,'ekh-1-0':1,'ekh-3-0':1,'ekh-3-1':1,'ekh-5-0':1},
+ times:[{d:t(0),a:'08:00',e:'16:30',p:30},{d:t(1),s:1},{d:t(2),a:'08:00',e:'17:15',p:30},{d:t(3),a:'09:00',e:'17:30',p:45},{d:t(4),a:'07:00',e:'13:00',p:0}],
+ urlaub:[{v:ymd(addD(mon,14)),b:ymd(addD(mon,18)),st:'genehmigt'},{v:ymd(addD(mon,70)),b:ymd(addD(mon,74)),st:'beantragt'}],
+ nach:[{w:ymd(addD(lastMon,-7)),n:'Mo: SQL-Abfragen für Report geschrieben\nDi: Berufsschule\nMi: Code-Review mit Ausbilder\nDo: Unit-Tests ergänzt\nFr: Teammeeting, Doku',t:'Am Montag habe ich SQL-Abfragen für einen Report geschrieben. Am Dienstag war Berufsschule. Am Mittwoch habe ich gemeinsam mit meinem Ausbilder ein Code-Review durchgeführt. Am Donnerstag habe ich Unit-Tests ergänzt. Am Freitag habe ich am Teammeeting teilgenommen und die Dokumentation aktualisiert.',tags:[3,7],st:'abgezeichnet'},
+      {w:ymd(lastMon),n:'Mo: Bugfix Login-Formular\nDi: Berufsschule (Netzwerke, Subnetting)\nMi: Testfälle für Bestellprozess\nDo: Datenschutz-Schulung\nFr: Präsentation Sprint-Ergebnis',t:'',tags:[4,5],st:'Entwurf'}],
+ quiz:{Programmierung:[4,5],Datenbanken:[3,6],Netzwerk:[1,4],'IT-Sicherheit':[4,4],WiSo:[2,4],Verkauf:[3,4],Kasse:[4,4],Warenwirtschaft:[2,5],Rechnungswesen:[1,4],Marketing:[2,2]},
+ tab:'start'}};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- helpers ---------- */
+const mins=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const dur=x=>x.s?480:Math.max(0,mins(x.e)-mins(x.a)-(+x.p||0));
+const hh=m=>(Math.round(m/6)/10).toLocaleString('de-DE')+' h';
+function warnDay(x){
+ if(x.s)return[];const w=[],m=dur(x),gross=mins(x.e)-mins(x.a);
+ if(S.u18){
+  if(m>510)w.push('Über 8,5 h Arbeitszeit (§ 8 JArbSchG)');else if(m>480)w.push('Über 8 h – nur erlaubt, wenn an anderen Tagen der Woche weniger gearbeitet wird (§ 8 Abs. 2a JArbSchG)');
+  if(m>360&&x.p<60)w.push('Ab 6 h Arbeit: 60 min Pause (§ 11 JArbSchG)');else if(m>270&&x.p<30)w.push('Ab 4,5 h Arbeit: 30 min Pause (§ 11 JArbSchG)');
+  if(mins(x.a)<360||mins(x.e)>1200)w.push('Arbeit nur zwischen 6 und 20 Uhr (§ 14 JArbSchG, Ausnahmen möglich)');
+ }else{
+  if(m>600)w.push('Über 10 h (§ 3 ArbZG)');
+  if(m>540&&x.p<45)w.push('Ab 9 h: 45 min Pause (§ 4 ArbZG)');else if(m>360&&x.p<30)w.push('Ab 6 h: 30 min Pause (§ 4 ArbZG)');
+ }
+ return w}
+const weekOf=d=>{const x=parse(d);return ymd(addD(x,-((x.getDay()+6)%7)))};
+const workdays=(v,b)=>{let n=0;for(let d=parse(v);d<=parse(b);d=addD(d,1))if(d.getDay()%6)n++;return n};
+const planPct=(b,i)=>{const s=PLAN[b][i][1];return s.filter((_,j)=>S.plan[b+'-'+i+'-'+j]).length/s.length};
+const planTotal=b=>{let a=0,n=0;PLAN[b].forEach((p,i)=>p[1].forEach((_,j)=>{n++;if(S.plan[b+'-'+i+'-'+j])a++}));return[a,n]};
+const topics=b=>[...new Set(Q[b].map(q=>q[0]))];
+const rate=t=>{const r=S.quiz[t];return r&&r[1]?r[0]/r[1]:null};
+const weakest=b=>topics(b).map(t=>[t,rate(t)??0]).sort((a,b)=>a[1]-b[1]);
+
+/* ---------- screens ---------- */
+const V={};
+V.start=()=>{
+ const[a,n]=planTotal(S.beruf);
+ const wk=S.times.filter(x=>weekOf(x.d)===ymd(lastMon));
+ const sum=wk.reduce((s,x)=>s+dur(x),0),warn=wk.filter(x=>warnDay(x).length).length;
+ const used=S.urlaub.reduce((s,u)=>s+workdays(u.v,u.b),0);
+ const open=S.nach.filter(x=>x.st!=='abgezeichnet').length;
+ const wt=weakest(S.beruf)[0];
+ return `<h2>Hallo!</h2>
+ <div class="card"><div class="row sp"><b>Rahmenplan</b><span class="mut">${a} von ${n} Punkten</span></div>
+ <div class="big" style="margin:6px 0">${Math.round(a/n*100)} %</div><div class="meter"><i style="width:${a/n*100}%"></i></div></div>
+ <div class="g2">
+  <button class="tile" data-go="zeit"><span class="mut">Letzte Woche</span><b class="big" style="font-size:30px">${hh(sum)}</b><span class="${warn?'w':'okc'}">${warn?warn+' Hinweis'+(warn>1?'e':''):'Alles im Rahmen'}</span></button>
+  <button class="tile" data-go="zeit"><span class="mut">Urlaub geplant</span><b class="big" style="font-size:30px">${used} / ${S.anspruch}</b><span class="mut">Tage</span></button>
+  <button class="tile" data-go="nach"><span class="mut">Nachweise offen</span><b class="big" style="font-size:30px">${open}</b><span class="mut">Entwurf oder eingereicht</span></button>
+  <button class="tile" data-go="lern"><span class="mut">Dein Schwerpunkt</span><b style="font-size:18px">${esc(wt[0])}</b><span class="w">${Math.round(wt[1]*100)} % richtig</span></button>
+ </div>
+ <button class="btn sec" id="krankBtn" style="width:100%;margin-top:4px">Ich bin krank – was muss ich tun?</button>
+ <h3>Termine</h3>
+ <div class="card"><div class="row sp"><b>JAV-Sprechstunde</b><span class="mut">${fmt(ymd(addD(mon,9)))} 13 Uhr</span></div><div class="mut">Pausenraum Verwaltung oder per Videocall</div></div>
+ <div class="card"><div class="row sp"><b>Berufsschulblock</b><span class="mut">ab ${fmt(ymd(addD(mon,28)))}</span></div><div class="mut">2 Wochen Blockunterricht</div></div>
+ <p class="mut">Termine sind Beispiele.</p>`};
+V.plan=()=>{
+ const b=S.beruf,[a,n]=planTotal(b);
+ return `<h2>Ausbildungs&shy;rahmenplan</h2><p class="mut" style="margin-top:0">${a} von ${n} Lernzielen abgehakt. Gemeinsam mit deinem Ausbilder bestätigen.</p>`+
+ PLAN[b].map((p,i)=>{const pc=planPct(b,i);return `<details class="pos"${i===3?' open':''}><summary><b>${esc(p[0])}</b><span class="${pc===1?'okc':'mut'}">${Math.round(pc*100)} %</span><span class="meter"><i style="width:${pc*100}%"></i></span></summary>`+
+ p[1].map((s,j)=>{const k=b+'-'+i+'-'+j;return `<label class="chk"><input type="checkbox" data-plan="${k}"${S.plan[k]?' checked':''}><span>${esc(s)}</span></label>`}).join('')+`</details>`}).join('');
+};
+V.zeit=()=>{
+ const wks=[...new Set(S.times.map(x=>weekOf(x.d)))].sort().reverse();
+ const used=S.urlaub.reduce((s,u)=>s+workdays(u.v,u.b),0);
+ return `<h2>Zeiten</h2>
+ <div class="row sp card"><span><b>Unter 18?</b><br><span class="mut">Dann gilt das Jugend&shy;arbeitsschutzgesetz</span></span>
+  <button class="chip" id="u18" aria-pressed="${S.u18}">${S.u18?'Ja, unter 18':'Nein, volljährig'}</button></div>
+ <div class="g2"><button class="btn" id="foto">Foto aufnehmen</button><button class="btn sec" id="manu">Manuell eintragen</button></div>
+ <input type="file" id="file" accept="image/*" capture="environment" hidden>
+ <form id="mform" class="card" hidden style="margin-top:12px"><div class="g2"><div><label class="f" for="md">Datum</label><input type="date" id="md" value="${ymd(today)}"></div><div><label class="f" for="mp">Pause (min)</label><input type="number" id="mp" value="30" min="0"></div>
+ <div><label class="f" for="ma">Beginn</label><input type="time" id="ma" value="08:00"></div><div><label class="f" for="me">Ende</label><input type="time" id="me" value="16:30"></div></div>
+ <label class="chk" style="border:0"><input type="checkbox" id="ms"><span>Berufsschultag (wird mit 8 h angerechnet)</span></label><button class="btn" style="width:100%">Speichern</button></form>
+ <p class="mut">Nur auf deinem Gerät gespeichert. Ersetzt nicht die offizielle Zeiterfassung.</p>`+
+ wks.map(w=>{const it=S.times.filter(x=>weekOf(x.d)===w).sort((a,b)=>a.d<b.d?-1:1),sum=it.reduce((s,x)=>s+dur(x),0),ov=sum-S.soll*60;
+ const wkw=S.u18&&sum>2400?'<div class="warnbox">Über 40 h in dieser Woche (§ 8 JArbSchG)</div>':(!S.u18&&ov>0?`<div class="warnbox">${hh(ov)} über deinem Wochensoll – Überstunden müssen vergütet oder mit Freizeit ausgeglichen werden (§ 17 Abs. 7 BBiG).</div>`:'');
+ return `<h3>Woche ab ${fmt(w)}</h3><div class="card"><table><thead><tr><th>Tag</th><th>Zeit</th><th>Pause</th><th>Std.</th><th></th></tr></thead><tbody>`+
+ it.map(x=>{const ws=warnDay(x),i=S.times.indexOf(x);return `<tr><td>${fmt(x.d)}</td><td>${x.s?'Berufsschule':esc(x.a)+'–'+esc(x.e)}</td><td>${x.s?'':esc(x.p)+'′'}</td><td>${hh(dur(x))}</td><td><button class="chip" data-del="${i}" aria-label="Eintrag löschen" style="min-height:32px;padding:2px 10px">×</button></td></tr>`+
+ (ws.length?`<tr><td colspan="5" class="w" style="border-top:0;padding-top:0">${ws.map(esc).join('<br>')}</td></tr>`:'')}).join('')+
+ `</tbody></table><div class="row sp" style="margin-top:8px"><b>Summe ${hh(sum)}</b><span class="mut">Soll ${S.soll} h</span></div>${wkw}</div>`}).join('')+
+ `<h3>Urlaub</h3><div class="card"><div class="row sp"><b>${used} von ${S.anspruch} Tagen verplant</b><span class="mut">Anspruch laut Vertrag (Beispiel)</span></div><div class="meter" style="margin:8px 0"><i style="width:${Math.min(100,used/S.anspruch*100)}%"></i></div>
+ ${S.urlaub.map((u,i)=>`<div class="row sp" style="padding:8px 0;border-top:1px solid var(--line)"><span>${fmt(u.v)} – ${fmt(u.b)} · ${workdays(u.v,u.b)} Tage</span><span class="row"><span class="badge ${u.st==='genehmigt'?'ok':''}">${esc(u.st)}</span><button class="chip" data-udel="${i}" aria-label="Urlaub löschen" style="min-height:32px;padding:2px 10px">×</button></span></div>`).join('')}
+ <form id="uform" class="g2" style="margin-top:8px"><div><label class="f" for="uv">Von</label><input type="date" id="uv"></div><div><label class="f" for="ub">Bis</label><input type="date" id="ub"></div><button class="btn sec" style="grid-column:1/-1">Als Wunsch eintragen</button></form>
+ <p class="mut">Genehmigt wird im HR-System. ${S.u18?'Unter 18 gilt ein Mindesturlaub von 25 bis 30 Werktagen je nach Alter (§ 19 JArbSchG).':''}</p></div>`};
+V.nach=()=>{
+ const cur=S.nach[S.nach.length-1],b=S.beruf;
+ return `<h2>Ausbildungs&shy;nachweis</h2>
+ <div class="card"><div class="row sp"><b>Woche ab ${fmt(cur.w)}</b><span class="badge ${cur.st==='abgezeichnet'?'ok':cur.st==='eingereicht'?'acc':''}">${esc(cur.st)}</span></div>
+ <label class="f" for="nn">Deine Stichpunkte – nur, was du wirklich gemacht hast</label><textarea id="nn">${esc(cur.n)}</textarea>
+ <label class="f">Passende Punkte aus dem Rahmenplan</label><div class="row">${PLAN[b].map((p,i)=>`<button class="chip" data-tag="${i}" aria-pressed="${cur.tags.includes(i)}">${esc(p[0])}</button>`).join('')}</div>
+ <button class="btn" id="form" style="width:100%;margin-top:14px">Text aus Stichpunkten formulieren</button>
+ <p class="mut" id="fst" style="margin:6px 0 0"></p>
+ <label class="f" for="nt">Nachweistext (bearbeitbar)</label><textarea id="nt" style="min-height:170px">${esc(cur.t)}</textarea>
+ <label class="chk" style="border:0"><input type="checkbox" id="ok"><span>Ich bestätige, dass der Text meine tatsächlichen Tätigkeiten wiedergibt.</span></label>
+ <button class="btn sec" id="sub" style="width:100%" ${cur.st!=='Entwurf'?'disabled':''}>${cur.st==='Entwurf'?'An Ausbilder zur Prüfung senden':'Beim Ausbilder'}</button></div>
+ ${cur.st==='eingereicht'?'<button class="btn sec" id="sign" style="width:100%;margin-bottom:12px">Demo: Ausbilder zeichnet ab</button>':''}
+ <h3>Frühere Wochen</h3>`+
+ S.nach.slice(0,-1).reverse().map(x=>`<div class="card"><div class="row sp"><b>Woche ab ${fmt(x.w)}</b><span class="badge ok">${esc(x.st)}</span></div><p class="mut" style="margin:6px 0 0">${esc(x.t)}</p></div>`).join('')+
+ `<button class="btn sec" id="newwk" style="width:100%">Neue Woche anlegen</button>`};
+let quiz=null;
+V.lern=()=>{
+ const b=S.beruf,ts=weakest(b),weak=ts[0][0];
+ if(quiz){const q=Q[b][quiz.i];
+  return `<div class="row sp"><span class="badge">${esc(q[0])}</span><button class="chip" id="qend">Beenden</button></div>
+  <h2 style="font-size:24px;margin-top:14px">${esc(q[1])}</h2>`+
+  q[2].map((a,j)=>`<button class="ans${quiz.a!=null?(j===q[3]?' r':j===quiz.a?' x':''):''}" data-ans="${j}"${quiz.a!=null?' disabled':''}>${esc(a)}</button>`).join('')+
+  (quiz.a!=null?`<div class="card" style="margin-top:12px"><b class="${quiz.a===q[3]?'okc':'w'}">${quiz.a===q[3]?'Richtig!':'Nicht ganz.'}</b><p style="margin:4px 0 0">${esc(q[4])}</p></div><button class="btn" id="qnext" style="width:100%">Nächste Frage</button>`:'')}
+ return `<h2>Lernen</h2>
+ <div class="card"><b>Deine Schwerpunkte</b><p class="mut" style="margin:2px 0 6px">Anteil richtiger Antworten je Thema – oben übst du am meisten.</p>`+
+ ts.map(([t,r],k)=>`<div class="tbar${k<2?' weak':''}"><span>${esc(t)}</span><span class="meter"><i style="width:${r*100}%"></i></span><span>${Math.round(r*100)} %</span></div>`).join('')+
+ `</div><div class="card"><b>Tipp für ${esc(weak)}</b><p style="margin:4px 0 0">${esc(TIPS[weak]||'')}</p></div>
+ <div class="g2"><button class="btn" id="qweak">${esc(weak)} üben</button><button class="btn sec" id="qmix">Gemischtes Quiz</button></div>
+ <p class="mut">Eigene Übungsfragen nach dem Rahmenplan, keine IHK-Originalaufgaben. Ergebnisse bleiben auf deinem Gerät.</p>`};
+
+/* ---------- legal notes ---------- */
+const LAW={
+ start:['Die App gehört dem Arbeitgeber, die Idee der JAV','Betrieben wird sie von der IT, intern verteilt und nur per Firmen-Login nutzbar. So ist klar, wer für die Daten verantwortlich ist.',[
+  ['Interne Verteilung','Kein öffentlicher Store: Firmengeräte über die Geräteverwaltung (MDM), private Geräte über Apple Business Manager (Custom App) oder Managed Google Play (private App).','Der Schutz kommt vom Login (SSO), nicht vom Download.',1],
+  ['Freiwilliges Zusatzangebot','Azubis erhalten die App zusätzlich. Wer sie nicht nutzt, hat keine Nachteile; alles Wichtige gibt es weiter auf dem offiziellen Weg.','Wichtig bei privaten Handys (BYOD-Regelung).'],
+  ['Mitbestimmung','Was Verhalten oder Leistung erfassen könnte, regelt eine Betriebsvereinbarung.','§ 87 Abs. 1 Nr. 6 BetrVG; die JAV handelt über den Betriebsrat (§§ 67, 70 BetrVG).'],
+  ['Krankmeldung','Nur eine Checkliste, keine Speicherung und keine Diagnose. Die AU kommt per eAU von der Krankenkasse.','Gesundheitsdaten: Art. 9 DSGVO; Meldepflicht: § 5 EFZG.']]],
+ plan:['Der Rahmenplan ist frei nutzbar','Ausbildungsverordnungen sind amtliche Werke. Das Abhaken ist ein gemeinsames Werkzeug von Azubi und Ausbilder, keine Leistungsbewertung.',[
+  ['Urheberrecht','Rahmenpläne dürfen übernommen werden.','§ 5 UrhG (amtliche Werke).',1],
+  ['Keine Kontrolle durch die Hintertür','Wer den Stand sehen darf (z. B. Azubi und eigener Ausbilder), legt die Betriebsvereinbarung fest – nicht die App.','§ 87 Abs. 1 Nr. 6 BetrVG.'],
+  ['Pflicht des Betriebs','Der Ausbildende muss alle Inhalte vermitteln. Lücken sichtbar zu machen, hilft beiden Seiten.','§ 14 Abs. 1 BBiG.']]],
+ zeit:['Zeiten bleiben auf dem Handy','Das Arbeitszeit-Tagebuch ist ein persönliches Notizbuch. Der Arbeitgeber sieht es nicht, der Azubi entscheidet selbst, ob er es weitergibt.',[
+  ['Foto ohne fremde Daten','Texterkennung läuft auf dem Gerät. Nur die eigene Zeile wird übernommen, das Foto danach gelöscht – Kollegen auf dem Dienstplan bleiben außen vor.','Vorher klären: Ist das Fotografieren von Dienstplänen intern erlaubt?',1],
+  ['Kein Ersatz','Die offizielle Zeiterfassung bleibt Pflicht des Arbeitgebers. Das Tagebuch dient der eigenen Kontrolle.',''],
+  ['Warnungen nach Gesetz','Unter 18: max. 8 h/Tag und 40 h/Woche, Pausen ab 4,5 h und 6 h, Arbeit zwischen 6 und 20 Uhr. Volljährige: Arbeitszeitgesetz.','§§ 8, 11, 14 JArbSchG; §§ 3, 4 ArbZG; Überstunden: § 17 Abs. 7 BBiG.'],
+  ['Urlaub','Die App zeigt Wünsche und Stand. Genehmigt wird weiter im HR-System.','Mindesturlaub unter 18: § 19 JArbSchG.']]],
+ nach:['Die KI formuliert, der Azubi bestimmt den Inhalt','Aus den eigenen Stichpunkten wird ein sauberer Text. Die KI darf nichts hinzuerfinden; der Azubi bestätigt, der Ausbilder zeichnet ab.',[
+  ['Echte Tätigkeiten','Der Nachweis muss wiedergeben, was wirklich gemacht wurde. Er ist Voraussetzung für die Prüfungszulassung.','§ 13 Satz 2 Nr. 7, § 43 Abs. 1 Nr. 2 BBiG.',1],
+  ['Elektronisch erlaubt','Digital geführte Nachweise sind zulässig, wenn der Ausbildungsvertrag das vorsieht.','§ 11 Abs. 1 Nr. 10 BBiG.'],
+  ['Prüfung durch Ausbilder','Abzeichnen ist Pflicht des Betriebs – und Gelegenheit zum Schreiben während der Arbeitszeit auch.','§ 14 Abs. 2 BBiG.'],
+  ['KI-Dienst','Läuft über einen vom Arbeitgeber freigegebenen Anbieter in der EU mit Vertrag zur Auftragsverarbeitung.','Art. 28 DSGVO.']]],
+ lern:['Eigene Fragen, eigene Statistik','Die Schwerpunkte entstehen nur aus den eigenen Antworten und bleiben auf dem Gerät.',[
+  ['Keine IHK-Originale','Alte Prüfungsaufgaben sind urheberrechtlich geschützt. Fragen schreibt die JAV, Ausbilder oder Azubis selbst nach dem Rahmenplan.','UrhG.',1],
+  ['Keine Leistungsüberwachung','Quizergebnisse gehen nicht an Vorgesetzte. Wer Ergebnisse teilen will, macht das freiwillig.','§ 87 Abs. 1 Nr. 6 BetrVG; Art. 5 DSGVO (Datenminimierung).'],
+  ['Assistent','Der Chatbot sagt deutlich, dass er eine KI ist, und verweist bei Rechtsfragen an JAV und Betriebsrat.','Transparenzpflicht: Art. 50 KI-Verordnung (EU AI Act).']]]};
+function renderLaw(){const[t,l,items]=LAW[S.tab];$('#lt').textContent=t;$('#ll').textContent=l;
+ $('#law').innerHTML=items.map(([b,p,s,h])=>`<div${h?' class="hot"':''}><b>${esc(b)}</b><p>${esc(p)}</p>${s?`<small>${esc(s)}</small>`:''}</div>`).join('')}
+
+/* ---------- render ---------- */
+function render(){
+ $('#beruf').value=S.beruf;
+ $('#ttl').textContent=TABS.find(t=>t[0]===S.tab)[1];
+ $('#tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}"${S.tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>${l}</button>`).join('');
+ $('#scr').innerHTML=V[S.tab]();renderLaw();save()}
+const go=t=>{S.tab=t;quiz=null;render();$('#scr').scrollTop=0};
+
+/* ---------- Claude ---------- */
+let sample=null;
+window.claude?.use?.('sample').then(s=>{sample=s}).catch(()=>{});
+
+function fallbackText(n){const D={Mo:'Am Montag',Di:'Am Dienstag',Mi:'Am Mittwoch',Do:'Am Donnerstag',Fr:'Am Freitag',Sa:'Am Samstag'};
+ return n.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(Mo|Di|Mi|Do|Fr|Sa)\s*:\s*(.*)$/);return m?`${D[m[1]]}: ${m[2]}.`:l+'.'}).join(' ')}
+async function formulate(){
+ const cur=S.nach[S.nach.length-1];cur.n=$('#nn').value;save();
+ const st=$('#fst'),out=$('#nt'),btn=$('#form');
+ if(!cur.n.trim()){st.textContent='Bitte erst Stichpunkte eingeben.';return}
+ if(!sample){out.value=fallbackText(cur.n);cur.t=out.value;save();st.textContent='Einfache Vorlage ohne KI. Bitte prüfen und anpassen.';return}
+ btn.disabled=true;st.textContent='Formuliere …';
+ const prompt=`Du hilfst Auszubildenden in Deutschland beim Schreiben ihres wöchentlichen Ausbildungsnachweises (Berichtsheft).
+Formuliere aus den Stichpunkten einen sachlichen Fließtext in der Ich-Form im Perfekt, pro Tag ein bis zwei Sätze, beginnend mit „Am Montag …“ usw.
+Strenge Regeln: Füge KEINE Tätigkeiten, Details, Zahlen, Ergebnisse oder Namen hinzu, die nicht in den Stichpunkten stehen. Wenn ein Stichpunkt unklar ist, formuliere ihn nur sprachlich sauber. Gib nur den Text aus, ohne Überschrift.
+Stichpunkte:
+${cur.n}`;
+ try{const r=await sample(prompt,{modelTier:'quick',onText:({text})=>{out.value=text}});out.value=r.text.trim();cur.t=out.value;save();st.textContent='Fertig. Bitte genau prüfen: Stimmt jeder Satz?'}
+ catch(e){if(e?.code==='not_granted')sample=null;out.value=fallbackText(cur.n);cur.t=out.value;save();st.textContent='KI gerade nicht verfügbar – einfache Vorlage eingesetzt.'}
+ btn.disabled=false}
+
+const FAQ=[
+ [/überstunde|mehrarbeit/i,'Überstunden in der Ausbildung sind nur ausnahmsweise zulässig und müssen besonders vergütet oder mit Freizeit ausgeglichen werden (§ 17 Abs. 7 BBiG). Unter 18 gelten zusätzlich die Grenzen des JArbSchG: höchstens 8 Stunden am Tag und 40 in der Woche. Sprich die JAV an, wenn das bei dir regelmäßig vorkommt.'],
+ [/urlaub/i,'Dein Urlaubsanspruch steht im Ausbildungsvertrag bzw. Tarifvertrag. Unter 18 gilt mindestens: 30 Werktage unter 16, 27 unter 17, 25 unter 18 Jahren (§ 19 JArbSchG). Urlaub soll möglichst in den Berufsschulferien genommen werden.'],
+ [/berichtsheft|nachweis/i,'Du musst den Ausbildungsnachweis führen, und dein Betrieb muss dir die Gelegenheit geben, ihn während der Arbeitszeit zu schreiben (§ 14 Abs. 2 BBiG). Ohne vollständige Nachweise kann die Zulassung zur Abschlussprüfung scheitern.'],
+ [/krank/i,'Melde dich vor Schichtbeginn bei deinem Betrieb krank. Eine ärztliche Bescheinigung brauchst du gesetzlich ab dem 4. Tag, wenn dein Vertrag nichts anderes sagt. Die Diagnose musst du nicht nennen.'],
+ [/berufsschule|schule/i,'Für die Berufsschule musst du freigestellt werden (§ 15 BBiG). Ein Schultag mit mehr als fünf Unterrichtsstunden zählt einmal pro Woche als voller Arbeitstag.'],
+ [/prüfung|ihk/i,'Am Arbeitstag vor der schriftlichen Abschlussprüfung bist du freizustellen (§ 15 BBiG). Für die Prüfungsvorbereitung findest du unter „Lernen“ Fragen und Tipps zu deinen Schwerpunkten.'],
+ [/jav|wahl|vertretung/i,'Die JAV vertritt die Interessen der Azubis und jungen Beschäftigten unter 25 gegenüber dem Betrieb – gemeinsam mit dem Betriebsrat. Komm in die Sprechstunde oder schreib uns.']];
+const SUGG=['Muss ich Überstunden machen?','Wie viel Urlaub habe ich?','Darf ich das Berichtsheft in der Arbeitszeit schreiben?'];
+const hist=[];
+function msg(r,t){const d=document.createElement('div');d.className='m '+r;d.textContent=t;$('#msgs').append(d);$('#msgs').scrollTop=1e6;return d}
+async function ask(txt){
+ txt=txt.trim();if(!txt)return;$('#q').value='';msg('u',txt);hist.push({role:'user',content:txt});
+ const sys=`Du bist der Assistent einer internen Azubi-App, die von der Jugend- und Auszubildendenvertretung (JAV) initiiert wurde. Beantworte Fragen von Auszubildenden in Deutschland kurz (max. 5 Sätze), freundlich und in einfachem Deutsch. Stütze dich auf BBiG, JArbSchG, ArbZG, EFZG und BetrVG und nenne Paragrafen nur, wenn du sicher bist. Sage klar, wenn etwas vom Tarif- oder Ausbildungsvertrag abhängt. Du gibst keine Rechtsberatung: Bei Konflikten verweise an die JAV oder den Betriebsrat. Frage nie nach Namen oder Gesundheitsdaten.`;
+ const d=msg('a','…');
+ if(sample){try{const conv=[{role:'user',content:sys+'\n\nFrage: '+hist[0].content},...hist.slice(1)];
+  const r=await sample(conv,{cache:false,modelTier:'quick',onText:({text})=>{d.textContent=text}});d.textContent=r.text.trim();hist.push({role:'assistant',content:d.textContent});return}
+  catch(e){if(e?.code==='not_granted')sample=null}}
+ const f=FAQ.find(([re])=>re.test(txt));
+ d.textContent=f?f[1]:'Dazu habe ich gerade keine Antwort. Frag am besten direkt die JAV – zum Beispiel in der Sprechstunde.';
+ hist.push({role:'assistant',content:d.textContent})}
+
+/* ---------- OCR demo ---------- */
+function ocr(file){
+ const url=URL.createObjectURL(file);$('#ocr').hidden=false;
+ $('#ocrBody').innerHTML=`<img src="${url}" alt="Dein Foto" style="max-height:180px;border-radius:12px;object-fit:cover;width:100%"><p class="mut">Texterkennung auf dem Gerät … (Demo)</p>`;
+ setTimeout(()=>{
+  $('#ocrBody').innerHTML=`<div class="card"><b>Erkannt (Demo-Werte)</b><p class="mut" style="margin:2px 0 8px">Nur deine eigene Zeile wurde übernommen. Bitte prüfen.</p>
+  <div class="g2"><div><label class="f" for="od">Datum</label><input type="date" id="od" value="${ymd(today)}"></div><div><label class="f" for="op">Pause (min)</label><input type="number" id="op" value="30"></div>
+  <div><label class="f" for="oa">Beginn</label><input type="time" id="oa" value="08:00"></div><div><label class="f" for="oe">Ende</label><input type="time" id="oe" value="16:30"></div></div></div>
+  <button class="btn" id="ook" style="width:100%">Übernehmen und Foto löschen</button>`;
+  URL.revokeObjectURL(url)},900)}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-close]');if(!t)return;
+ if(t.dataset.tab)return go(t.dataset.tab);
+ if(t.dataset.go)return go(t.dataset.go);
+ if(t.dataset.close){$('#'+t.dataset.close).hidden=true;return}
+ if(t.id==='krankBtn'){$('#krank').hidden=false;return}
+ if(t.id==='fab'){$('#chat').hidden=false;if(!$('#msgs').children.length)msg('a','Hallo! Ich beantworte Fragen rund um deine Ausbildung – z. B. zu Arbeitszeit, Urlaub, Berichtsheft oder Berufsschule.');$('#q').focus();return}
+ if(t.id==='send')return ask($('#q').value);
+ if(t.dataset.s)return ask(t.dataset.s);
+ if(t.id==='u18'){S.u18=!S.u18;return render()}
+ if(t.id==='foto')return $('#file').click();
+ if(t.id==='manu'){$('#mform').hidden=!$('#mform').hidden;return}
+ if(t.dataset.del){S.times.splice(+t.dataset.del,1);return render()}
+ if(t.dataset.udel){S.urlaub.splice(+t.dataset.udel,1);return render()}
+ if(t.id==='ook'){S.times.push({d:$('#od').value,a:$('#oa').value,e:$('#oe').value,p:+$('#op').value||0});$('#ocr').hidden=true;return go('zeit')}
+ const cur=S.nach[S.nach.length-1];
+ if(t.dataset.tag){const i=+t.dataset.tag,k=cur.tags.indexOf(i);k<0?cur.tags.push(i):cur.tags.splice(k,1);t.setAttribute('aria-pressed',k<0);save();return}
+ if(t.id==='form')return formulate();
+ if(t.id==='sub'){if(!$('#ok').checked){$('#fst').textContent='Bitte erst bestätigen, dass der Text stimmt.';return}cur.n=$('#nn').value;cur.t=$('#nt').value;if(!cur.t.trim()){$('#fst').textContent='Der Nachweistext ist noch leer.';return}cur.st='eingereicht';return render()}
+ if(t.id==='sign'){cur.st='abgezeichnet';return render()}
+ if(t.id==='newwk'){const nw=ymd(addD(parse(cur.w),7));S.nach.push({w:nw,n:'',t:'',tags:[],st:'Entwurf'});return render()}
+ if(t.id==='qweak'||t.id==='qmix'){const b=S.beruf,w=weakest(b)[0][0];const pool=Q[b].map((q,i)=>[q,i]).filter(([q])=>t.id==='qmix'||q[0]===w).map(x=>x[1]);quiz={pool,i:pool[Math.floor(Math.random()*pool.length)],a:null};return render()}
+ if(t.dataset.ans&&quiz){const q=Q[S.beruf][quiz.i];quiz.a=+t.dataset.ans;const r=S.quiz[q[0]]||(S.quiz[q[0]]=[0,0]);r[1]++;if(quiz.a===q[3])r[0]++;return render()}
+ if(t.id==='qnext'){const p=quiz.pool.filter(i=>i!==quiz.i);quiz={pool:quiz.pool,i:(p.length?p:quiz.pool)[Math.floor(Math.random()*(p.length||quiz.pool.length))],a:null};return render()}
+ if(t.id==='qend'){quiz=null;return render()}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.plan){t.checked?S.plan[t.dataset.plan]=1:delete S.plan[t.dataset.plan];const sc=$('#scr').scrollTop;const op=[...document.querySelectorAll('details.pos')].map(d=>d.open);render();document.querySelectorAll('details.pos').forEach((d,i)=>d.open=op[i]);$('#scr').scrollTop=sc}
+ if(t.id==='beruf'){S.beruf=t.value;quiz=null;render()}
+ if(t.id==='file'&&t.files[0]){ocr(t.files[0]);t.value=''}
+});
+document.addEventListener('input',e=>{const cur=S.nach[S.nach.length-1];if(e.target.id==='nn'){cur.n=e.target.value;save()}if(e.target.id==='nt'){cur.t=e.target.value;save()}});
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='mform'){const s=$('#ms').checked;S.times.push(s?{d:$('#md').value,s:1}:{d:$('#md').value,a:$('#ma').value,e:$('#me').value,p:+$('#mp').value||0});render()}
+ if(e.target.id==='uform'){const v=$('#uv').value,b=$('#ub').value;if(v&&b&&v<=b){S.urlaub.push({v,b,st:'Wunsch'});render()}}});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')ask($('#q').value)});
+$('#sugg').innerHTML=SUGG.map(s=>`<button class="chip" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+render();
+}
+</script>
+</body>
+</html>
